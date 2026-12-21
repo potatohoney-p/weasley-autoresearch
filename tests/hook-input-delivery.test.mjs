@@ -8,6 +8,9 @@ import test from 'node:test';
 import { steerMessageFor } from '../extensions/weasley-autoresearch/hooks.ts';
 
 const exec = promisify(execFile);
+// A write to a pipe whose reader has exited is EPIPE (or ECONNRESET) on POSIX;
+// libuv reports the same condition on Windows as "write EOF".
+const closedPipeError = process.platform === 'win32' ? /EPIPE|ECONNRESET|^write EOF$/ : /EPIPE|ECONNRESET/;
 const moduleUrl = new URL('../extensions/weasley-autoresearch/hooks.ts', import.meta.url).href;
 
 async function invoke(script, stage = 'before', options = {}) {
@@ -40,7 +43,7 @@ for (const stage of ['before', 'after']) {
     assert.equal(result.fired, true);
     assert.equal(result.exitCode, 0);
     assert.equal(result.timedOut, false);
-    assert.match(result.stdinError, /EPIPE|ECONNRESET/);
+    assert.match(result.stdinError, closedPipeError);
     assert.match(message, /input delivery failed/);
     assert.equal(log.stdin_error, result.stdinError);
     assert.equal(log.exit_code, 0);

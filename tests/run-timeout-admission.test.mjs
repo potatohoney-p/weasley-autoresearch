@@ -53,5 +53,7 @@ test('positive fractional benchmark timeout still terminates a slow command', as
  const result=await tool.execute('test',{command:'sleep 2',timeout_seconds:0.05},undefined,undefined,ctx);
  assert.equal(result.details.timedOut,true);
  assert.equal(result.details.passed,false);
- }finally{await rm(cwd,{recursive:true,force:true})}
+ // On Windows only the direct child is killed (README), so the orphaned `sleep` can keep the
+ // directory busy (EBUSY) for up to 2 s; retry cleanup instead of failing on it.
+ }finally{await rm(cwd,{recursive:true,force:true,maxRetries:10,retryDelay:300})}
 });

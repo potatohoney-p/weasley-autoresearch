@@ -15,6 +15,9 @@ async function fixture(t, failure) {
   const cwd = await mkdtemp(join(tmpdir(), "autoresearch-keep-"));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await exec("git", ["init", "--quiet"], { cwd });
+  // Rollback assertions compare exact bytes; keep a global core.autocrlf=true
+  // (common on Windows) from rewriting "original\n" as "original\r\n".
+  await exec("git", ["config", "core.autocrlf", "false"], { cwd });
   await exec("git", ["config", "user.name", "Test"], { cwd });
   await exec("git", ["config", "user.email", "test@example.invalid"], { cwd });
   await writeFile(join(cwd, ".gitignore"), ".auto/\n");

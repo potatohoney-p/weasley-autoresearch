@@ -75,6 +75,10 @@ async function fixture(body, fn) {
     await rm(cwd, { recursive: true, force: true });
   }
 }
+// These fixtures need a bash TERM trap to run when the timeout signals the benchmark.
+// Windows has no POSIX signal delivery: Node terminates the direct child outright, so the
+// trap never runs (README: Windows cleanup is limited to the direct child).
+const posixTermTrap = { skip: process.platform === 'win32' ? 'requires POSIX SIGTERM delivery to a bash trap' : false };
 const stubborn = `echo $$ > group.pid\ntrap '' TERM\necho ready > ready\nsleep 20\n`;
 
 test('timeout settles a benchmark that ignores SIGTERM', async () => {
@@ -94,7 +98,7 @@ test('abort settles a benchmark that ignores SIGTERM', async () => {
     assert.equal(getEventListeners(controller.signal, 'abort').length, 0);
   });
 });
-test('timeout escalation survives direct child exit while a descendant holds pipes', async () => {
+test('timeout escalation survives direct child exit while a descendant holds pipes', posixTermTrap, async () => {
   await fixture(`echo $$ > group.pid\ntrap 'exit 0' TERM\nbash -c 'trap "" TERM; echo $BASHPID > desc.pid; echo ready > ready; sleep 20' &\nwait\n`, async ({ cwd, start }) => {
     const result = await within(start({ timeout_seconds: 0.3 }));
     assert.equal(result.details.timedOut, true);
@@ -122,7 +126,7 @@ test('ordinary benchmark exit and metrics are unchanged', async () => {
   });
 });
 
-test('timeout does not run correctness checks or become passing after TERM handler exits zero', async () => {
+test('timeout does not run correctness checks or become passing after TERM handler exits zero', posixTermTrap, async () => {
   await fixture(`echo $$ > group.pid\ntrap 'exit 0' TERM\necho ready > ready\nsleep 20\n`, async ({ cwd, start, checks }) => {
     await writeFile(join(cwd, 'autoresearch.checks.sh'), 'exit 0\n');
     const result = await within(start({ timeout_seconds: 0.3 }));
