@@ -22,6 +22,9 @@ Options: `npm run bench -- --runs N` repeats the whole sequence N times (default
 The command rewrites `RESULTS.md` and `results/loop-validation.json`. It exits 1 if any decision
 differs between runs. Temporary repositories are created under the OS temp directory and removed
 at the end. Outputs contain no absolute paths; the command refuses to write them if they would.
+The run record names the commit it ran from and lists every path `git status` reports outside
+`RESULTS.md` and `results/`, including both paths of a rename ([`lib/env.mjs`](lib/env.mjs)), so
+a result measured with uncommitted changes to anything else says so.
 
 **Network access.** The upstream loop needs the pi-autoresearch source at
 [`00062fb`](https://github.com/davebcn87/pi-autoresearch/commit/00062fb9cc425e71d82e75445dc5b6ad31c32f0e).
