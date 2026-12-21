@@ -456,9 +456,13 @@ npm run test:finalize
 npm test
 ```
 
-`npm test` includes both Node tests and the finalize integration suite. The finalize suite requires
-Bash, Git, and standard Unix command-line tools. On Windows, run it from Git Bash or WSL; Linux CI
-runners can execute it directly.
+`npm test` runs the Node unit suite and the finalize integration suite. It runs both even when the
+first fails, prints a result per suite, and exits non-zero if either failed. The unit suite needs
+`bash` and `git` on `PATH`. On Windows, unit tests that depend on POSIX-only behavior (signal
+delivery, process groups, file modes, symlinks, or filenames Windows cannot create) are skipped.
+The finalize suite requires Bash, Git, and standard Unix command-line tools; on Windows, run it
+from Git Bash or WSL.
+CI runs `pnpm test` on Ubuntu and `pnpm run test:unit` on Windows.
 
 ## Security
 

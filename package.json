@@ -50,7 +50,7 @@
     "package.json"
   ],
   "scripts": {
-    "test": "npm run test:unit && npm run test:finalize",
+    "test": "node tests/run-suites.mjs",
     "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:finalize": "bash tests/finalize_test.sh"
   },

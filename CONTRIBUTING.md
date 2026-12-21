@@ -9,7 +9,8 @@ create commits and branches, so safety behavior must remain explicit and fail cl
 2. Keep the change focused and document user-visible behavior.
 3. Add regression coverage for changes to activation, configuration, Git operations, hooks,
    compaction, or experiment logging.
-4. Run `npm test`. On Windows, run the finalize integration suite from Git Bash or WSL.
+4. Run `npm test`. It runs the unit and finalize suites and reports both results. On Windows,
+   run it from Git Bash or WSL so the finalize suite has a POSIX shell.
 5. Do not commit `.auto/` session data, credentials, generated experiment output, or unrelated
    dependency changes.
 
