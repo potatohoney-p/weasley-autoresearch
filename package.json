@@ -63,7 +63,8 @@
   "scripts": {
     "test": "node tests/run-suites.mjs",
     "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:finalize": "bash tests/finalize_test.sh"
+    "test:finalize": "bash tests/finalize_test.sh",
+    "bench": "node --experimental-strip-types bench/run.mjs"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
