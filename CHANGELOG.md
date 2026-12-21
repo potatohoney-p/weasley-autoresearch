@@ -28,6 +28,8 @@ All notable changes to this project will be documented in this file.
 - `npm test` runs both the unit and finalize suites even when one fails and reports each result.
 - CI also runs the unit suite on Windows. Unit tests that assumed POSIX behavior were made
   portable or are skipped on Windows with a stated reason.
+- `SECURITY.md` and the README no longer point only to GitHub private vulnerability reporting,
+  which was not enabled for this repository; they describe a fallback that works without it.
 - Removed UTF-8 byte order marks from 11 tracked files.
 
 ## [1.6.3] - 2026-08-02

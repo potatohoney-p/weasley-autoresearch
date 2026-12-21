@@ -2,10 +2,19 @@
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a suspected vulnerability. Use GitHub's private vulnerability
-reporting feature for the
-[`potatohoney-p/weasley-autoresearch`](https://github.com/potatohoney-p/weasley-autoresearch)
-repository. Include reproduction steps, affected versions, and the expected impact when possible.
+Do not put details of a suspected vulnerability in a public issue, pull request, or discussion.
+
+1. If the repository's
+   [Security tab](https://github.com/potatohoney-p/weasley-autoresearch/security) offers
+   **Report a vulnerability** (GitHub private vulnerability reporting), use it.
+2. If that option is unavailable, open an issue in
+   [`potatohoney-p/weasley-autoresearch`](https://github.com/potatohoney-p/weasley-autoresearch/issues)
+   titled "Security contact request" that asks for a private contact. Do not include any
+   details of the vulnerability in the issue. The maintainer will reply there with a private
+   channel.
+
+In the private report, include reproduction steps, affected versions, and the expected impact
+when possible.
 
 ## Security model
 

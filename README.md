@@ -483,9 +483,9 @@ CI runs `pnpm test` on Ubuntu and `pnpm run test:unit` on Windows.
 - Do not place secrets in prompts, JSONL logs, hook output, or benchmark output.
 - Apply least-privilege API keys and set provider-side spend limits for unattended loops.
 
-Report vulnerabilities through the private security channel on the
-[`potatohoney-p/weasley-autoresearch`](https://github.com/potatohoney-p/weasley-autoresearch)
-repository rather than a public issue.
+Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md): use GitHub private
+vulnerability reporting if the repository offers it; otherwise open an issue that asks for a
+private contact and contains no vulnerability details.
 
 ## Contributing
 
