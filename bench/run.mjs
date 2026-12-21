@@ -6,8 +6,10 @@
 //
 // Options: --runs N (full sequence repetitions, default 3)
 //          --noise-pairs N (isolated flat-candidate pairs, default 10)
+//          --render-only (rewrite bench/RESULTS.md from the recorded
+//            results/loop-validation.json without measuring anything)
 import { realpathSync } from "node:fs";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,7 +72,19 @@ function assertNoLocalPaths(text, tempRoot) {
   }
 }
 
+// Re-renders RESULTS.md after a change to lib/report.mjs. Every number still
+// comes from the recorded run, including its commit and date.
+async function renderOnly() {
+  const results = JSON.parse(await readFile(join(resultsDir, "loop-validation.json"), "utf8"));
+  const markdown = renderResults(results);
+  assertNoLocalPaths(markdown, null);
+  await writeFile(resultsMd, markdown);
+  console.error(`[bench] re-rendered bench/RESULTS.md from bench/results/loop-validation.json (recorded at commit ${results.commit.slice(0, 7)}); nothing was measured`);
+  return 0;
+}
+
 async function main() {
+  if (process.argv.includes("--render-only")) return renderOnly();
   if (process.platform === "win32") {
     console.error("bench/run.mjs needs a POSIX shell and process groups; run it on macOS or Linux.");
     return 2;

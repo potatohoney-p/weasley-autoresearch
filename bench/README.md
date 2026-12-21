@@ -21,6 +21,11 @@ The command rewrites `RESULTS.md` and `results/loop-validation.json`. It exits 1
 differs between runs. Temporary repositories are created under the OS temp directory and removed
 at the end. Outputs contain no absolute paths; the command refuses to write them if they would.
 
+`npm run bench -- --render-only` measures nothing: it rewrites `RESULTS.md` from the recorded
+`results/loop-validation.json`, for use after a change to [`lib/report.mjs`](lib/report.mjs).
+A unit test in `tests/bench-candidates.test.mjs` fails if the committed `RESULTS.md` differs from
+that rendering.
+
 ## Target and candidates
 
 The target is a small project in a temporary Git repository. `src/primes.mjs` exports

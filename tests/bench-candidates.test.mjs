@@ -1,11 +1,14 @@
 // Guards the premises of bench/ (see bench/README.md): which scripted
 // candidates are correct, where the planted bug shows, and how the naive loop
 // reads metrics. Candidates with import-time side effects (02, 05, 06) are not
-// imported here.
+// imported here. The last test checks that bench/RESULTS.md is exactly what
+// bench/lib/report.mjs renders from the recorded results JSON.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { HOLDOUT_SIZES, referenceCountPrimes } from "../bench/lib/reference.mjs";
+import { renderResults } from "../bench/lib/report.mjs";
 import { firstRuntimeMetric } from "../bench/lib/target.mjs";
 import { CANDIDATES, KEEP_RATIO } from "../bench/lib/candidates.mjs";
 
@@ -61,4 +64,12 @@ test("the sequence starts from the baseline and has two genuine improvements", (
   assert.equal(CANDIDATES[0].id, "00-baseline");
   assert.equal(CANDIDATES.filter((c) => c.truth === "genuine").length, 2);
   assert.ok(KEEP_RATIO > 0 && KEEP_RATIO < 1);
+});
+
+test("bench/RESULTS.md is the rendering of the recorded results JSON", () => {
+  // Git on Windows may check text files out with CRLF line endings.
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const results = JSON.parse(read("../bench/results/loop-validation.json"));
+  assert.equal(read("../bench/RESULTS.md"), renderResults(results),
+    "bench/RESULTS.md differs from its rendering; regenerate it with `npm run bench -- --render-only`");
 });
