@@ -4,8 +4,36 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+Changes merged after release 1.6.3. None of them is in an npm release yet.
+`docs/DIFFERENCES_FROM_UPSTREAM.md` lists the individual commits.
+
+### Added
+
+- `weasley-benchmark` (`bin/repeat-benchmark.mjs`): runs a local command serially with
+  warmups and repeated trials, reports the median of each metric, writes optional per-trial JSON
+  reports, and emits no aggregate for a failed or incomplete series.
+- Candidate provenance: a kept result is bound to a digest of HEAD and the working-tree candidate
+  taken before the benchmark; a change between measuring and keeping disqualifies the run.
+- `npm run bench`: an offline evaluation that drives the extension through scripted candidates
+  and compares it with a naive keep-if-lower loop (`bench/`, not part of the npm package).
+
 ### Fixed
 
+- A keep now requires valid evidence: a fresh, passing run in the same working directory, a
+  complete literal benchmark invocation, and the primary metric that run parsed. Newer runs,
+  restarts and configuration changes revoke older evidence.
+- Experiment initialization is written to the log before it is published, and config-only logs
+  survive session recovery.
+- An incomplete rollback pauses the session; a recorded keep survives a failing post-log hook.
+- Benchmark runs validate timeouts before launching, bound timeout and abort cleanup, await
+  output persistence with backpressure, decode stdout and stderr independently, collect metrics
+  before display truncation, and contain progress-observer failures.
+- Hook output is bounded without splitting UTF-8 characters, and hook stdin delivery errors no
+  longer crash the host.
+- Compaction is cancelled when persisted sources cannot be read, and compaction summaries keep
+  benchmark precision.
+- Concurrent dashboard exports share one server while it starts, and `off`, `clear` and session
+  shutdown cancel pending exports. Finalize passes paths portably on Windows/MSYS.
 - Kept experiments are published only after a verified Git outcome and successful log append.
   Git errors no longer become successful kept results; uncertain commit or persistence outcomes
   pause the session for explicit reconciliation without retrying or rolling back user work.
@@ -31,6 +59,10 @@ All notable changes to this project will be documented in this file.
 - `SECURITY.md` and the README no longer point only to GitHub private vulnerability reporting,
   which was not enabled for this repository; they describe a fallback that works without it.
 - Removed UTF-8 byte order marks from 11 tracked files.
+- The README now leads with the origin, a source-checkout demo, the bench results and the
+  limitations; detailed behavior moved to `docs/REFERENCE.md`. It no longer suggests that the
+  npm release ships `weasley-benchmark`.
+- `package.json` names the fork's maintainer as author instead of "Weasley Contributors".
 
 ## [1.6.3] - 2026-08-02
 

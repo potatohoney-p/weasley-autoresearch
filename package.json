@@ -3,7 +3,10 @@
   "version": "1.6.3",
   "description": "Guarded autonomous experiment loops for pi: measure changes, keep wins, and revert regressions. Modified fork of pi-autoresearch.",
   "license": "Apache-2.0 AND MIT",
-  "author": "Weasley Contributors",
+  "author": {
+    "name": "potatohoney-p",
+    "url": "https://github.com/potatohoney-p"
+  },
   "contributors": [
     {
       "name": "Tobi Lutke",

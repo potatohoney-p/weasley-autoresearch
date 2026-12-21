@@ -5,6 +5,7 @@ Detailed behavior of the extension and of the `weasley-benchmark` CLI. The
 this text was written for this fork; [`DIFFERENCES_FROM_UPSTREAM.md`](DIFFERENCES_FROM_UPSTREAM.md)
 says which parts of the code come from pi-autoresearch.
 
+- [Features](#features)
 - [Commands and dashboard](#commands-and-dashboard)
 - [Session files](#session-files)
 - [Configuration](#configuration)
@@ -16,6 +17,26 @@ says which parts of the code come from pi-autoresearch.
 - [Repeated measurements](#repeated-measurements)
 - [Testing](#testing)
 - [Security notes](#security-notes)
+
+## Features
+
+- `init_experiment`, `run_experiment`, and `log_experiment` tools for measured iteration.
+- Live terminal widget, fullscreen dashboard, confidence scoring, and JSONL session history.
+- Correctness backpressure through optional `.auto/checks.sh`.
+- Before/after hooks for research context, notifications, and learning journals.
+- Automatic continuation across agent turns and context compaction, with bounded safety guards. Compaction summaries preserve finite benchmark metric values without rounding away small differences; percentage deltas remain rounded display hints.
+- Optional redirected working directories for isolated worktrees.
+- Finalization skill that groups experiment commits into independent review branches.
+- Clean-worktree activation guard: existing staged, tracked, and untracked user changes stop
+  activation before any later `git add -A`, checkout, or clean operation can touch them.
+- Strict configuration parsing: malformed or unknown settings fail closed instead of silently
+  falling back to a different directory or iteration policy.
+- Local repeated-benchmark runner with separate warmups, median metrics, and optional per-trial
+  JSON evidence. Failed or incomplete series never emit aggregate metrics.
+
+pi supplies the extension API, AI and TUI packages at runtime. They are declared as optional
+peers so a standalone npm consumer does not install a second copy of the pi host; local
+development keeps synchronized copies in `devDependencies` for tests.
 
 ## Commands and dashboard
 

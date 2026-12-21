@@ -12,7 +12,7 @@ candidate implementations. The results are in [`RESULTS.md`](RESULTS.md) and
 
 ```bash
 npm install            # or: pnpm install --frozen-lockfile
-npm run bench          # about 4-5 minutes; macOS or Linux (needs bash, git, POSIX process groups)
+npm run bench          # about 3.5 minutes in the recorded runs; macOS or Linux (needs bash, git, POSIX process groups)
 ```
 
 Options: `npm run bench -- --runs N` repeats the whole sequence N times (default 3), and
