@@ -1,0 +1,89 @@
+name: Bug report
+description: A command, tool call or keep decision that does not behave as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a minimal, synthetic repository, and remove credentials and private data (prompts, model output, `.auto/` contents) before pasting anything.
+
+        For a suspected vulnerability, follow the [security policy](https://github.com/potatohoney-p/weasley-autoresearch/blob/main/SECURITY.md) instead of opening a public issue.
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or tool call
+      description: >-
+        Exactly what ran: a pi command such as `/autoresearch ...`, a tool call (`init_experiment`,
+        `run_experiment` or `log_experiment`, with its arguments), `weasley-benchmark`, or `npm test`.
+      placeholder: node bin/repeat-benchmark.mjs --metric loop_ms --runs 3 -- node -e 'process.exit(3)'
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened, and what did you expect?
+      description: >-
+        Include the output and exit code, or the tool result. For a keep or revert decision, include
+        the status that was logged and the matching lines of `.auto/log.jsonl`.
+    validations:
+      required: true
+  - type: textarea
+    id: auto-config
+    attributes:
+      label: .auto/ configuration
+      description: >-
+        `.auto/config.json`, `.auto/measure.sh`, `.auto/checks.sh` and any `.auto/hooks/` scripts that
+        the session used, or "none". Remove secrets first.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: >-
+        Steps from a fresh Git repository that reproduce the problem: the files to create, the
+        commands or tool calls in order, and the Git state (`git status --short`, `git log --oneline`)
+        before and after.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      description: Output of `node --version`. The `engines` field requires 22.19 or newer.
+      placeholder: v26.15.1
+    validations:
+      required: true
+  - type: input
+    id: pi
+    attributes:
+      label: pi version and install source
+      description: >-
+        Output of `pi --version`, and how the extension was installed (`pi install git:...@<commit>`,
+        `pi install npm:weasley-autoresearch`, or a source checkout). Write "not used" if pi was not
+        involved.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: weasley-autoresearch commit or version
+      description: Output of `git rev-parse --short HEAD` in a source checkout, or the npm version.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and shell
+      description: On Windows, say whether you used Git Bash, WSL or another shell.
+      placeholder: macOS 27.2.1, zsh
+    validations:
+      required: true
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data
+      options:
+        - label: The inputs above contain no credentials, private prompts or other private data.
+          required: true

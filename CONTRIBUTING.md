@@ -17,6 +17,13 @@ create commits and branches, so safety behavior must remain explicit and fail cl
    `pnpm install --frozen-lockfile`); regenerate `package-lock.json` with
    `npm install --package-lock-only` so that `npm install` keeps working.
 
+## Reporting a bug
+
+Open an issue with the [bug report form](.github/ISSUE_TEMPLATE/bug_report.yml). It asks for the
+command or tool call, the `.auto/` configuration, a minimal reproduction from a fresh Git
+repository, and the Node.js, pi and operating system versions. Report a suspected vulnerability
+as [`SECURITY.md`](SECURITY.md) describes, not in a public issue.
+
 ## Design expectations
 
 - Preserve user work. Existing staged, tracked, or untracked changes must never be silently

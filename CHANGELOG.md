@@ -67,6 +67,9 @@ Changes merged after release 1.6.3. None of them is in an npm release yet.
   limitations; detailed behavior moved to `docs/REFERENCE.md`. It no longer suggests that the
   npm release ships `weasley-benchmark`.
 - `package.json` names the fork's maintainer as author instead of "Weasley Contributors".
+- Added a bug report issue form that asks for the command or tool call, the `.auto/`
+  configuration, a minimal reproduction, and the Node.js, pi and operating system versions.
+  Blank issues stay enabled, because the security contact route in `SECURITY.md` uses one.
 
 ## [1.6.3] - 2026-08-02
 
