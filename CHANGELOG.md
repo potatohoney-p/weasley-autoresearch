@@ -13,8 +13,28 @@ All notable changes to this project will be documented in this file.
   results render safely without assuming a successful experiment exists.
 - Preserve secondary metric names such as `__proto__` during JSONL recovery and use only
   own metric values for dashboard and log-result baselines, avoiding inherited values and NaN deltas.
+- On Windows, compaction now fails closed when a source path has a non-directory ancestor.
+  Windows reports ENOENT where POSIX reports ENOTDIR, so the broken source was treated as an
+  absent optional file (empty history, or a fallback to stale legacy files).
+
+### Changed
+
+- Restored attribution for pi-autoresearch, which this fork is based on: the upstream MIT
+  license text is in `LICENSES/MIT-pi-autoresearch.txt` and is included in the npm package,
+  `NOTICE` and the README name the upstream project and import commit, the package license is
+  `Apache-2.0 AND MIT`, and the upstream authors are listed as contributors. Release 1.6.3 and
+  the repository before this change omitted the upstream MIT notice.
+- Added `docs/DIFFERENCES_FROM_UPSTREAM.md` and the script used for its comparison.
+- `npm test` runs both the unit and finalize suites even when one fails and reports each result.
+- CI also runs the unit suite on Windows. Unit tests that assumed POSIX behavior were made
+  portable or are skipped on Windows with a stated reason.
+- Removed UTF-8 byte order marks from 11 tracked files.
 
 ## [1.6.3] - 2026-08-02
+
+First release of this fork, based on pi-autoresearch at upstream commit `00062fb`
+(2026-07-15: release 1.6.2 plus one fix). This release did not include the upstream MIT
+license notice; see [Unreleased].
 
 ### Added
 
@@ -36,20 +56,27 @@ All notable changes to this project will be documented in this file.
 
 - Dashboard exports now advertise the replacement hero image with the correct PNG media type.
 
-## [1.6.2] - 2026-07-09
+## Upstream history (pi-autoresearch 1.0.0 to 1.6.2)
+
+The entries below are the release history of
+[pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) by Tobi Lutke and David Cortés,
+copied from its `CHANGELOG.md` at commit `00062fb`. They describe releases of the npm package
+`pi-autoresearch`, not of `weasley-autoresearch`, and keep the upstream package name.
+
+## [1.6.2] - 2026-07-09 (pi-autoresearch)
 
 ### Changed
 
 - Raised the autoresearch auto-resume ceiling from 20 to 200 turns, while adding a stuck-loop override that stops auto-resume after more than 20 consecutive `discard` or `crash` results in the current segment.
 
-## [1.6.1] - 2026-07-02
+## [1.6.1] - 2026-07-02 (pi-autoresearch)
 
 ### Fixed
 
 - Redirected `workingDir` logs no longer auto-activate autoresearch in unrelated pi sessions.
 - `/autoresearch off` now persists across `/tree`, compaction, and reloads: a manual off is recorded as a session activation decision and is no longer overridden just because `log.jsonl` still exists.
 
-## [1.6.0] - 2026-06-08
+## [1.6.0] - 2026-06-08 (pi-autoresearch)
 
 ### Changed
 
@@ -57,24 +84,24 @@ All notable changes to this project will be documented in this file.
 - The dashboard widget is now always expanded — the full results table renders inline above the editor at all times. Removed the collapsed one-liner mode and the `Ctrl+Shift+T` expand/collapse toggle (and its `shortcuts.toggleDashboard` config key). Fullscreen (`Ctrl+Shift+F`) remains the only dashboard toggle.
 - Migrated Pi package imports and dependencies from the `@mariozechner` npm scope to `@earendil-works`.
 
-## [1.5.0] - 2026-06-04
+## [1.5.0] - 2026-06-04 (pi-autoresearch)
 
 ### Changed
 
 - The `init_experiment`, `run_experiment`, and `log_experiment` tools are now revealed to the agent only while autoresearch mode is active, instead of being callable in every session. Outside autoresearch mode the tools are absent from the LLM's schema and system prompt, so the agent can no longer self-start a research loop — entry is via `/autoresearch` or resuming a session with an existing `autoresearch.jsonl`.
 
-## [1.4.0] - 2026-05-06
+## [1.4.0] - 2026-05-06 (pi-autoresearch)
 
 ### Added
 
-- Configurable dashboard keyboard shortcuts. Users can now override or disable the toggle and fullscreen shortcuts with a profile-aware `<agent-dir>/extensions/weasley-autoresearch.json` config file, helping autoresearch coexist with other pi extensions that bind the same keys.
+- Configurable dashboard keyboard shortcuts. Users can now override or disable the toggle and fullscreen shortcuts with a profile-aware `<agent-dir>/extensions/pi-autoresearch.json` config file, helping autoresearch coexist with other pi extensions that bind the same keys.
 - Shortcut resolution tests covering defaults, overrides, disabled shortcuts, partial configs, malformed configs, and extension registration.
 
 ### Changed
 
 - Dashboard hints and README documentation now reflect the effective shortcuts from config.
 
-## [1.3.0] - 2026-04-29
+## [1.3.0] - 2026-04-29 (pi-autoresearch)
 
 ### Added
 
@@ -86,7 +113,7 @@ All notable changes to this project will be documented in this file.
 
 - Post-turn auto-resume no longer tells the agent "don't re-read files" when no compaction happened. Split into two resume messages: a generic one for normal turns and a compaction-specific one that correctly references the summary.
 
-## [1.2.0] - 2026-04-28
+## [1.2.0] - 2026-04-28 (pi-autoresearch)
 
 ### Changed
 
@@ -104,30 +131,29 @@ All notable changes to this project will be documented in this file.
 - Removed the `iterationTokens` field from `ExperimentResult` and `autoresearch.jsonl`. Existing log files remain readable; the field is simply ignored. The `token-budget.sh` hook example, which relied on it, has been dropped.
 - Removed the never-shipped `autoCompactResume` config option (it was opt-in for an earlier draft of this change).
 
-## [1.1.1] - 2026-04-28
+## [1.1.1] - 2026-04-28 (pi-autoresearch)
 
 ### Added
 
-- Published to the npm registry. Install with `pi install npm:weasley-autoresearch`.
+- Published to the npm registry. Install with `pi install npm:pi-autoresearch`.
 - Releases now publish automatically from GitHub Actions via npm trusted publisher (OIDC) with provenance attestation.
 
-## [1.1.0] - 2026-04-24
+## [1.1.0] - 2026-04-24 (pi-autoresearch)
 
 ### Added
 
 - Added optional `autoresearch.hooks/before.sh` and `autoresearch.hooks/after.sh` lifecycle hooks for prospective and retrospective iteration automation.
 - Added the `autoresearch-hooks` skill plus example hook scripts for research fetching, learnings capture, notifications, anti-thrash, and idea rotation.
 
-## [1.0.1] - 2026-04-22
+## [1.0.1] - 2026-04-22 (pi-autoresearch)
 
 ### Fixed
 
 - Updated the default dashboard shortcuts to `Ctrl+Shift+T` (toggle) and `Ctrl+Shift+F` (fullscreen).
 - Avoided the shortcut conflict with Pi's built-in `Ctrl+X` binding introduced in newer Pi releases.
 
-## [1.0.0] - 2026-04-20
+## [1.0.0] - 2026-04-20 (pi-autoresearch)
 
 ### Added
 
-- Initial stable release of `weasley-autoresearch`.
-
+- Initial stable release of `pi-autoresearch`.

@@ -1,9 +1,19 @@
 {
   "name": "weasley-autoresearch",
   "version": "1.6.3",
-  "description": "Guarded autonomous experiment loops for pi: measure changes, keep wins, and revert regressions.",
-  "license": "Apache-2.0",
+  "description": "Guarded autonomous experiment loops for pi: measure changes, keep wins, and revert regressions. Modified fork of pi-autoresearch.",
+  "license": "Apache-2.0 AND MIT",
   "author": "Weasley Contributors",
+  "contributors": [
+    {
+      "name": "Tobi Lutke",
+      "url": "https://github.com/tobi"
+    },
+    {
+      "name": "David Cortés",
+      "url": "https://github.com/davebcn87"
+    }
+  ],
   "homepage": "https://github.com/potatohoney-p/weasley-autoresearch#readme",
   "repository": {
     "type": "git",
@@ -46,6 +56,7 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
+    "LICENSES",
     "NOTICE",
     "package.json"
   ],

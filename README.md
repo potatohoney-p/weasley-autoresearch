@@ -1,5 +1,15 @@
 # Weasley AutoResearch
 
+> **Origin.** This project is a modified fork of
+> [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) by Tobi Lutke and David Cortés
+> (MIT), imported from upstream commit
+> [`00062fb`](https://github.com/davebcn87/pi-autoresearch/commit/00062fb9cc425e71d82e75445dc5b6ad31c32f0e)
+> (2026-07-15, version 1.6.2). The upstream git history was not carried into this repository.
+> pi-autoresearch is itself inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch).
+> This fork adds evidence checks around keep decisions, a repeated-benchmark runner, and
+> lifecycle and timeout handling. See
+> [`docs/DIFFERENCES_FROM_UPSTREAM.md`](docs/DIFFERENCES_FROM_UPSTREAM.md).
+
 ![Weasley AutoResearch: experiment, measure, keep the winners](assets/weasley-autoresearch-hero.png)
 
 `weasley-autoresearch` is a guarded autonomous experiment loop for the pi coding agent. It turns
@@ -485,7 +495,16 @@ Keep safety behavior fail-closed, add regression coverage for Git/config changes
 
 ## License
 
-Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+This repository is under two licenses (SPDX: `Apache-2.0 AND MIT`):
+
+- Code and documentation that come from pi-autoresearch remain under the MIT License,
+  Copyright (c) 2026 Tobi Lutke, David Cortés. See
+  [`LICENSES/MIT-pi-autoresearch.txt`](LICENSES/MIT-pi-autoresearch.txt).
+- Modifications and new files made in this fork are licensed under the Apache License 2.0.
+  See [`LICENSE`](LICENSE).
+
+[`NOTICE`](NOTICE) records the origin, and
+[`docs/DIFFERENCES_FROM_UPSTREAM.md`](docs/DIFFERENCES_FROM_UPSTREAM.md) lists what changed.
 
 ### Experiment timeout admission
 

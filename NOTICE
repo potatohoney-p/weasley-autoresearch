@@ -1,5 +1,21 @@
 Weasley AutoResearch
-Copyright 2026 Weasley Contributors
+Copyright 2026 potatohoney-p
 
-This product is licensed under the Apache License, Version 2.0.
+This product is a modified fork of pi-autoresearch
+(https://github.com/davebcn87/pi-autoresearch), imported from upstream
+commit 00062fb9cc425e71d82e75445dc5b6ad31c32f0e (2026-07-15, version 1.6.2).
+The upstream git history was not carried into this repository.
 
+pi-autoresearch is licensed under the MIT License:
+
+  Copyright (c) 2026 Tobi Lutke, David Cortés
+
+The full MIT license text is in LICENSES/MIT-pi-autoresearch.txt. Portions
+of this product that come from pi-autoresearch remain under that license.
+
+Modifications and new files made in this fork since the import are
+Copyright 2026 potatohoney-p and licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+A record of what changed after the import is in docs/DIFFERENCES_FROM_UPSTREAM.md
+in the source repository: https://github.com/potatohoney-p/weasley-autoresearch
