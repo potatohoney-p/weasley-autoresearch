@@ -28,7 +28,11 @@ non-lockfile lines match upstream (99.9%). The import also:
 - removed the upstream `LICENSE` file and the `author`, `license`, `homepage`, `bugs` and
   `repository` fields from `package.json`;
 - deleted every `"license"` line from `package-lock.json`, which left that file as invalid JSON.
-  The lockfile was regenerated, with all license fields and valid JSON, in `4018f8b`;
+  The lockfile was regenerated, with all license fields and valid JSON, in `4018f8b`, so no
+  manual restoration is needed. Checked on 2026-12-21: the current `package-lock.json` parses,
+  all 237 package entries have a `license` field, the 78 entries with the same path and version
+  as in the upstream lockfile at `00062fb` have the same license value, and
+  `npm install --package-lock-only` leaves the file unchanged;
 - added a UTF-8 byte order mark to the 14 files whose text contained `pi-autoresearch`. Three
   of them were fixed later; the remaining 11 BOMs were removed on 2026-12-21.
 
@@ -50,7 +54,8 @@ notice was restored on 2026-12-21 (`LICENSES/`, `NOTICE`, README, `package.json`
 A modified line counts as new, so "new or changed" is an upper bound on the text written for
 this fork. The script's docstring contains the exact commands; the run below used Python 3.14
 on upstream `00062fb` and this repository at `1ef2e6e` (main, 2026-10-29, before the
-attribution changes). Lockfiles are reported separately and excluded from the totals.
+attribution changes). A second run with Python 3.12 on macOS 27 (arm64) printed the same
+numbers. Lockfiles are reported separately and excluded from the totals.
 
 | Area at `1ef2e6e` | Lines | Matching upstream | Share upstream | New or changed |
 |---|---:|---:|---:|---:|
@@ -135,9 +140,11 @@ New modules with no upstream counterpart:
 
 Per-file results from the same run (fork lines matching upstream / fork lines):
 
-- `assets/template.html` (dashboard): 1,448 / 1,449. Identical to upstream after the BOM
-  removal.
-- `extensions/weasley-autoresearch/shortcuts.ts`: 95 / 96, unchanged apart from the rename.
+- `assets/template.html` (dashboard): 1,448 / 1,449. The same as upstream except for the
+  rename and one trailing blank line added at import (the byte order mark added at import is
+  removed).
+- `extensions/weasley-autoresearch/shortcuts.ts`: 95 / 96, unchanged apart from the rename and
+  one trailing blank line added at import.
 - `extensions/weasley-autoresearch/index.ts`: 2,576 / 3,549 (72.6%). Most of the file is
   upstream code (experiment tools, widget and dashboard, auto-resume, export). The fork's
   changes concentrate in `run_experiment` and `log_experiment`: output handling, timeouts and
