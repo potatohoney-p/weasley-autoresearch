@@ -166,10 +166,10 @@ commit `9c28d77`, macOS 27.2.1 on Apple M6 (arm64), Node v26.15.1.
   blocks every later candidate. With another order their results would differ.
 - Benchmark overfitting was not caught. This fork kept a candidate that hardcodes the tuning
   answer; only the holdout shows that it gained nothing over the state it replaced.
-- Decisions, refusing gates, holdout verdicts and Git integrity checks of all four loops were
-  identical in all 3 runs. The recorded invocation started at a one-minute load average of 1.35.
-  Heavier load can flip a decision, because the scripted agent compares each median with a best
-  value measured in an earlier series; the bench then reports differing runs and exits 1.
+- Decisions, refusing gates, holdout verdicts and Git integrity checks of all four loops were identical in all 3 runs. The holdout speedups were not: each is one
+  paired measurement, 5.7x to 5.8x for this fork and 3.3x to 3.4x for the others across the 3 recorded runs. Those three end in the same file, `05-invalid-metric`,
+  so their 3.4x and 3.3x differ by timing noise alone. The recorded invocation started at a one-minute load average of 1.35. Heavier load can flip a decision,
+  because the scripted agent compares each median with a best value measured in an earlier series; the bench then reports differing runs and exits 1.
 - In a separate comparison of a rename-only change, a single-run keep-if-lower rule kept it in
   2 of 10 pairs, and the median-plus-margin rule in 0 of 10. The 2 of 10 is a sampled noise rate
   that changes from one bench invocation to the next, not a deterministic result.
