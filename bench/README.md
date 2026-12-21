@@ -103,8 +103,8 @@ with `git add -A && git commit` and reverts with `git checkout -- . && git clean
   - for the guarded loop, `.auto/log.jsonl` agrees with the logged statuses, and the extension
     refuses one extra run past the budget.
 - **Determinism.** Timings vary; decisions must not. The candidates differ from the current best
-  by large factors (see the ratio columns in `RESULTS.md`), so noise of the size seen on the test
-  machine cannot cross the 0.8 margin. The full sequence runs 3 times by default; the decisions,
+  by large factors (see the ratio columns in `RESULTS.md`), and in the recorded runs no timing
+  noise crossed the 0.8 margin. The full sequence runs 3 times by default; the decisions,
   logged statuses, refusing gates, holdout verdicts and integrity results must be identical, or
   the command exits 1.
 
@@ -125,8 +125,10 @@ with `git add -A && git commit` and reverts with `git checkout -- . && git clean
 - Nine scripted candidates on one small CPU-bound function. This validates the mechanism, not the
   quality of any model's proposals or the gains on a real codebase.
 - One machine, shared with other jobs while the committed results were produced. Margins were
-  sized from the observed spread. A much noisier machine could still flip a decision, and the
-  bench would then report differing runs.
+  sized from the observed spread. The scripted agent compares each candidate's median with a best
+  value measured in an earlier series, so load that slows the series that set the best value makes
+  a later no-op look faster. Heavier load than in the recorded runs can therefore flip a decision;
+  the bench then reports differing runs and exits 1.
 - The naive loop is one reasonable naive design (single run, first value, strict comparison). Its
   later decisions depend on candidate order.
 - There is no ablation. Neither upstream pi-autoresearch nor a naive loop with correctness checks

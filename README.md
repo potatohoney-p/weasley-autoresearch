@@ -137,9 +137,12 @@ lower number, sees the same candidates. The table is taken from the run-1 summar
 - Benchmark overfitting was not caught. The guarded loop kept a candidate that hardcodes the
   tuning answer; only the holdout shows that it gained nothing over the state it replaced.
 - Decisions, refusing gates, holdout verdicts and Git integrity checks were identical in all 3
-  runs. In a separate comparison of a rename-only change, a single-run keep-if-lower rule kept it
-  in 5 of 10 pairs, and the median-plus-margin rule in 0 of 10. The 5 of 10 is a sampled noise
-  rate that changes from one bench invocation to the next, not a deterministic result.
+  runs. The recorded invocation started at a one-minute load average of 1.66. Heavier load can
+  flip a decision, because the scripted agent compares each median with a best value measured in
+  an earlier series; the bench then reports differing runs and exits 1.
+- In a separate comparison of a rename-only change, a single-run keep-if-lower rule kept it in
+  5 of 10 pairs, and the median-plus-margin rule in 0 of 10. The 5 of 10 is a sampled noise rate
+  that changes from one bench invocation to the next, not a deterministic result.
 
 No model, pi host or network was involved, so these numbers say nothing about how well a model
 optimizes real code.

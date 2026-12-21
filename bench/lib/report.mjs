@@ -204,7 +204,7 @@ export function renderResults(r) {
     p(`- **The naive loop depends on candidate order.** Once it accepted the bogus 0 ms value from ${code(naiveFirstBogus.id)}, no later candidate could beat its best value. It also missed ${list(run.summary.naive.missedImprovements)}, which were not lower than an earlier false keep or arrived after the bogus value. A different order would give different naive results.`);
   }
   p("- **The naive loop is an unguarded baseline.** It ignores exit status, timeouts and duplicate metric values, and runs no correctness checks. Neither upstream pi-autoresearch nor a naive loop with correctness checks was run on this sequence, so these results do not isolate what this fork's gates add over upstream's.");
-  p("- **One machine, shared with other jobs.** The margins leave room for the timing spread seen here (see the closest decision above). A much noisier machine could still flip a decision; the bench would then report differing runs and exit with status 1.");
+  p("- **One machine, shared with other jobs.** The margins leave room for the timing spread seen here (see the closest decision above). The scripted agent compares each median with a best value measured in an earlier series, so heavier load during that earlier series can let a later no-op pass the margin. The bench would then report differing runs and exit with status 1.");
   p();
   return out.join("\n");
 }
