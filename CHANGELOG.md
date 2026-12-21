@@ -14,8 +14,12 @@ Changes merged after release 1.6.3. None of them is in an npm release yet.
   reports, and emits no aggregate for a failed or incomplete series.
 - Candidate provenance: a kept result is bound to a digest of HEAD and the working-tree candidate
   taken before the benchmark; a change between measuring and keeping disqualifies the run.
-- `npm run bench`: an offline evaluation that drives the extension through scripted candidates
-  and compares it with a naive keep-if-lower loop (`bench/`, not part of the npm package).
+- `npm run bench`: a scripted evaluation that drives the extension through scripted candidates
+  and compares it with upstream pi-autoresearch at the import commit `00062fb` (same host,
+  scripted agent and benchmark command), a naive keep-if-lower loop, and the naive loop with
+  correctness checks (`bench/`, not part of the npm package). The upstream source is fetched
+  from GitHub at that commit and checked against pinned SHA-256 values, or read from
+  `--upstream-dir`.
 
 ### Fixed
 

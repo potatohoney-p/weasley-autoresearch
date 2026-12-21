@@ -33,6 +33,7 @@ export const SETTINGS = {
   checksTimeoutSeconds: 60,
   callsPerTrial: 7, // fixed in bench/target/bench/tuning.mjs
   naiveTimeoutSeconds: 5,
+  naiveChecksTimeoutSeconds: 10, // the suite takes well under 1 s for a correct candidate
   holdoutMeasuredTrials: 5,
   holdoutWarmupTrials: 1,
   holdoutTimeoutSeconds: 10,

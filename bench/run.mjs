@@ -1,11 +1,15 @@
-// Offline loop-mechanism validation: `npm run bench`.
+// Scripted loop-mechanism validation: `npm run bench`.
 //
-// Drives the real extension with scripted candidates (no pi, no model, no
-// network) and compares it with a naive keep-if-lower loop. Regenerates
-// bench/RESULTS.md and bench/results/loop-validation.json.
+// Drives the real extension with scripted candidates (no pi, no model) and
+// compares it with upstream pi-autoresearch at the import base (same host,
+// agent and benchmark), a naive keep-if-lower loop, and the naive loop with
+// correctness checks. Regenerates bench/RESULTS.md and
+// bench/results/loop-validation.json.
 //
 // Options: --runs N (full sequence repetitions, default 3)
 //          --noise-pairs N (isolated flat-candidate pairs, default 10)
+//          --upstream-dir DIR (read pi-autoresearch 00062fb from a local
+//            checkout or export instead of fetching it from GitHub)
 //          --render-only (rewrite bench/RESULTS.md from the recorded
 //            results/loop-validation.json without measuring anything)
 import { realpathSync } from "node:fs";
@@ -16,9 +20,10 @@ import { fileURLToPath } from "node:url";
 import { CANDIDATES, KEEP_RATIO, SETTINGS } from "./lib/candidates.mjs";
 import { collectMetadata } from "./lib/env.mjs";
 import { createHoldoutEvaluator, holdoutForLoop } from "./lib/holdout.mjs";
-import { runSequence } from "./lib/loops.mjs";
+import { LOOPS, runSequence } from "./lib/loops.mjs";
 import { flatNoiseComparison } from "./lib/noise.mjs";
 import { renderResults } from "./lib/report.mjs";
+import { loadUpstreamExtension } from "./lib/upstream.mjs";
 
 const LABEL = "Loop-mechanism validation with scripted proposals; not a model-driven optimization result.";
 const resultsDir = fileURLToPath(new URL("./results/", import.meta.url));
@@ -30,6 +35,14 @@ function option(name, fallback) {
   if (index === -1) return fallback;
   const value = Number(process.argv[index + 1]);
   if (!Number.isInteger(value) || value < 1 || value > 20) throw new Error(`${name} must be an integer from 1 to 20`);
+  return value;
+}
+
+function pathOption(name) {
+  const index = process.argv.indexOf(name);
+  if (index === -1) return null;
+  const value = process.argv[index + 1];
+  if (!value || value.startsWith("--")) throw new Error(`${name} needs a directory`);
   return value;
 }
 
@@ -50,16 +63,19 @@ function summarize(steps) {
 }
 
 // What must not change between runs: every decision, every logged status,
-// every gate that rejected a keep, and every holdout verdict.
+// every gate that rejected a keep, and every holdout verdict, in every loop.
 function fingerprint(run) {
   const verdict = (text) => (text ?? "").replace(/\s*\(.*\)$/, "");
   return {
     guarded: run.guarded.steps.map((s) => `${s.id}:${s.decision}:${s.loggedStatus}:${s.keepRejection ?? "-"}`),
+    upstream: run.upstream.steps.map((s) => `${s.id}:${s.decision}:${s.loggedStatus}:${s.keepRejection ?? "-"}`),
+    naiveChecks: run.naiveChecks.steps.map((s) => `${s.id}:${s.decision}:${s.reason}`),
     naive: run.naive.steps.map((s) => `${s.id}:${s.decision}`),
-    holdout: ["guarded", "naive"].flatMap((loop) => run.holdout[loop].states.map((h) =>
+    holdout: LOOPS.flatMap((loop) => run.holdout[loop].states.map((h) =>
       `${loop}:${h.id}:${h.holdout.status}:${h.holdout.correct ?? "-"}:${verdict(h.transfer)}`)),
-    integrity: [run.guarded.integrity, run.naive.integrity].map((i) => JSON.stringify(i)),
-    budgetEnforced: run.guarded.budgetEnforced,
+    integrity: LOOPS.map((loop) => JSON.stringify(run[loop].integrity)),
+    budgetEnforced: [run.guarded.budgetEnforced, run.upstream.budgetEnforced],
+    extensionLogMatches: [run.guarded.extensionLogMatches, run.upstream.extensionLogMatches],
   };
 }
 
@@ -91,6 +107,7 @@ async function main() {
   }
   const sequenceRuns = option("--runs", 3);
   const noisePairs = option("--noise-pairs", 10);
+  const upstreamDir = pathOption("--upstream-dir");
   const metadata = collectMetadata();
   const started = performance.now();
   const tempRoot = await mkdtemp(join(os.tmpdir(), "weasley-loop-bench-"));
@@ -99,19 +116,20 @@ async function main() {
   process.env.GIT_CONFIG_GLOBAL = os.devNull;
   process.env.GIT_CONFIG_NOSYSTEM = "1";
   try {
+    console.error(`[bench] loading ${upstreamDir ? "pi-autoresearch from --upstream-dir" : "pi-autoresearch 00062fb from GitHub"}`);
+    const upstream = await loadUpstreamExtension(tempRoot, upstreamDir);
     const runs = [];
     for (let index = 1; index <= sequenceRuns; index++) {
       const runRoot = join(tempRoot, `run-${index}`);
       await mkdir(runRoot);
       console.error(`[bench] sequence run ${index}/${sequenceRuns}`);
-      const sequence = await runSequence(runRoot);
+      const sequence = await runSequence(runRoot, upstream.extension);
       const evaluator = createHoldoutEvaluator(runRoot);
-      const holdout = {
-        guarded: await holdoutForLoop(evaluator, sequence.repos.guarded, sequence.guarded.steps),
-        naive: await holdoutForLoop(evaluator, sequence.repos.naive, sequence.naive.steps),
-      };
-      const run = { index, guarded: sequence.guarded, naive: sequence.naive, holdout };
-      run.summary = { guarded: summarize(run.guarded.steps), naive: summarize(run.naive.steps) };
+      const run = { index };
+      for (const loop of LOOPS) run[loop] = sequence[loop];
+      run.holdout = {};
+      for (const loop of LOOPS) run.holdout[loop] = await holdoutForLoop(evaluator, sequence.repos[loop], sequence[loop].steps);
+      run.summary = Object.fromEntries(LOOPS.map((loop) => [loop, summarize(run[loop].steps)]));
       run.fingerprint = fingerprint(run);
       runs.push(run);
     }
@@ -123,10 +141,11 @@ async function main() {
     const reference = JSON.stringify(runs[0].fingerprint);
     const differing = runs.filter((run) => JSON.stringify(run.fingerprint) !== reference).map((run) => run.index);
     const results = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       label: LABEL,
       command: "npm run bench",
       ...metadata,
+      upstream: upstream.record,
       durationSeconds: Number(((performance.now() - started) / 1000).toFixed(1)),
       settings: { ...SETTINGS, keepRatio: KEEP_RATIO, sequenceRuns, noisePairs },
       seeds: { correctnessSuite: SETTINGS.correctnessSeed, note: "No other randomness: candidate order, sizes and contents are fixed." },

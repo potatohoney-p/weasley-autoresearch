@@ -1,9 +1,10 @@
-// A minimal, headless stand-in for the pi host. It loads the real extension
-// (extensions/weasley-autoresearch/index.ts) and exposes its registered tools
-// and /autoresearch command. There is no model: the bench script calls the
-// tools itself. Git and checks run for real through `exec`.
+// A minimal, headless stand-in for the pi host. It loads an extension factory
+// (by default this repository's extensions/weasley-autoresearch/index.ts; the
+// upstream arm passes pi-autoresearch's) and exposes its registered tools and
+// /autoresearch command. There is no model: the bench script calls the tools
+// itself. Git and checks run for real through `exec`.
 import { execFile } from "node:child_process";
-import autoresearchExtension from "../../extensions/weasley-autoresearch/index.ts";
+import weasleyAutoresearch from "../../extensions/weasley-autoresearch/index.ts";
 
 function realExec(defaultCwd) {
   return (command, args, options = {}) => new Promise((resolve) => {
@@ -25,7 +26,7 @@ function realExec(defaultCwd) {
   });
 }
 
-export function createHost(cwd) {
+export function createHost(cwd, autoresearchExtension = weasleyAutoresearch) {
   const tools = new Map();
   const commands = new Map();
   const handlers = new Map();
