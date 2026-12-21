@@ -89,8 +89,9 @@ the two installs.
 checked on 2026-12-22, every finding was in those three devDependencies or their dependencies:
 `npm audit --omit=dev` and `pnpm audit --prod` reported none. The published package declares no
 dependencies; the three pi packages are optional peer dependencies, provided at runtime by the
-pi installation that loads the extension. For most findings `npm audit` suggests
-`@earendil-works/pi-coding-agent` 1.10.0, a major upgrade of the test host that has not been made.
+pi installation that loads the extension. For most findings, the fix `npm audit` proposes is
+version 1.10.0 of `@earendil-works/pi-ai` or `pi-coding-agent`, a major upgrade of the test host
+that has not been made.
 
 ## What this fork changed
 
