@@ -13,6 +13,9 @@ create commits and branches, so safety behavior must remain explicit and fail cl
    run it from Git Bash or WSL so the finalize suite has a POSIX shell.
 5. Do not commit `.auto/` session data, credentials, generated experiment output, or unrelated
    dependency changes.
+6. If you change dependencies, update both lockfiles. `pnpm-lock.yaml` is authoritative (CI runs
+   `pnpm install --frozen-lockfile`); regenerate `package-lock.json` with
+   `npm install --package-lock-only` so that `npm install` keeps working.
 
 ## Design expectations
 

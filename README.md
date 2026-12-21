@@ -77,6 +77,21 @@ unit tests that depend on POSIX-only behavior are skipped with a stated reason; 
 suite from Git Bash or WSL. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report security issues as
 described in [`SECURITY.md`](SECURITY.md).
 
+**Lockfiles.** `pnpm-lock.yaml` is the authoritative lockfile: CI installs from it with
+`pnpm install --frozen-lockfile`, and `package.json` pins pnpm 10.28.2 in `packageManager`.
+`package-lock.json` is kept so that `npm install` works in a checkout. Both lock the same direct
+devDependencies, `@earendil-works/pi-ai`, `pi-coding-agent` and `pi-tui` 0.83.0, which stand in
+for the pi host in the tests and the bench. npm installs `pi-coding-agent`'s own dependencies
+from the `npm-shrinkwrap.json` that package ships, so some transitive versions differ between
+the two installs.
+
+**Audit findings.** `npm install` prints `npm audit` findings, some rated high or critical. When
+checked on 2026-12-22, every finding was in those three devDependencies or their dependencies:
+`npm audit --omit=dev` and `pnpm audit --prod` reported none. The published package declares no
+dependencies; the three pi packages are optional peer dependencies, provided at runtime by the
+pi installation that loads the extension. For most findings `npm audit` suggests
+`@earendil-works/pi-coding-agent` 1.10.0, a major upgrade of the test host that has not been made.
+
 ## What this fork changed
 
 pi-autoresearch provides the loop itself: the `init_experiment`, `run_experiment` and
