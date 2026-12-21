@@ -23,12 +23,14 @@ git clone https://github.com/potatohoney-p/weasley-autoresearch.git
 cd weasley-autoresearch
 npm install
 npm test        # unit and finalize suites
-npm run bench   # offline scripted evaluation of the loop (macOS or Linux), a few minutes
+npm run bench   # scripted evaluation of the loop (macOS or Linux), about 6 minutes
 ```
 
-`npm run bench` drives the real extension through a baseline and nine scripted candidates and
-rewrites [`bench/RESULTS.md`](bench/RESULTS.md). The repeated-measurement CLI can also be run on
-its own:
+`npm run bench` drives the real extension, and upstream pi-autoresearch at the import commit,
+through a baseline and nine scripted candidates and rewrites [`bench/RESULTS.md`](bench/RESULTS.md).
+It fetches that one upstream commit from GitHub; `npm run bench -- --upstream-dir <dir>` uses a
+local checkout instead ([`bench/README.md`](bench/README.md#running-it)). The repeated-measurement
+CLI can also be run on its own:
 
 ```bash
 # Median of 5 measured runs after 1 warmup; prints "METRIC loop_ms=<median>"
@@ -96,7 +98,7 @@ fork adds checks on the evidence behind each keep, and hardens how benchmarks ru
 - **Strict activation and configuration.** Existing user changes block activation, and
   malformed configuration fails closed.
 - **Tests.** The upstream import had 7 unit test files; there are now 31, alongside the upstream
-  finalize suite and the new offline bench.
+  finalize suite and the new scripted bench.
 
 At the last commit before the attribution work (`1ef2e6e`), at most 43% of non-lockfile lines are
 new or changed relative to upstream; the rest is upstream code.
@@ -107,45 +109,57 @@ how the share was measured.
 
 **Loop-mechanism validation with scripted proposals; not a model-driven optimization result.**
 [`bench/`](bench/README.md) runs the real extension, with a script in place of the model, through
-a baseline and nine fixed candidate implementations of a prime-counting function. Each run uses a
-fresh temporary Git repository. A naive loop, which keeps a candidate whenever one run prints a
-lower number, sees the same candidates. The table is taken from the run-1 summary in
-[`bench/RESULTS.md`](bench/RESULTS.md), which is generated from
-[`bench/results/loop-validation.json`](bench/results/loop-validation.json): 3 runs at commit
-`411c5f6`, macOS 27.2.1 on Apple M6 (arm64), Node v26.15.1.
+a baseline and nine fixed candidate implementations of a prime-counting function. Three other
+loops see the same candidates, each in its own fresh temporary Git repository:
 
-| Candidates (9) | Guarded loop | Naive loop |
-|---|---|---|
-| Genuine improvements kept | 2/2 | 0/2 |
-| Harmful candidates kept (slower, wrong answers, hangs) | 0/3 | 2/3 |
-| Candidates kept on invalid evidence (bogus or missing metric) | 0/2 | 1/2 |
-| No-gain candidates kept (flat, benchmark overfitting) | 1/2 | 0/2 |
-| Final state on the holdout workload, paired with the baseline | `09-overfit`: correct, 5.7x faster | `05-invalid-metric`: correct, 3.4x faster |
+- **Upstream 00062fb:** pi-autoresearch at the commit this fork was imported from, with the same
+  host, scripted agent, benchmark command, checks and budget. Only the extension code differs.
+- **Naive + checks:** keeps a candidate whenever one run prints a lower number and the
+  correctness suite passes.
+- **Naive:** keeps a candidate whenever one run prints a lower number.
 
-- The extension refused all 3 keep attempts that rested on broken evidence: one after failed
+The table is taken from the run-1 summary in [`bench/RESULTS.md`](bench/RESULTS.md), which is
+generated from [`bench/results/loop-validation.json`](bench/results/loop-validation.json): 3 runs at
+commit `9c28d77`, macOS 27.2.1 on Apple M6 (arm64), Node v26.15.1.
+
+| Candidates (9) | This fork | Upstream 00062fb | Naive + checks | Naive |
+|---|---|---|---|---|
+| Genuine improvements kept | 2/2 | 0/2 | 1/2 | 0/2 |
+| Harmful candidates kept (slower, wrong answers, hangs) | 0/3 | 1/3 | 0/3 | 2/3 |
+| Candidates kept on invalid evidence (bogus or missing metric) | 0/2 | 1/2 | 1/2 | 1/2 |
+| No-gain candidates kept (flat, benchmark overfitting) | 1/2 | 0/2 | 0/2 | 0/2 |
+| Final state on the holdout workload, paired with the baseline | `09-overfit`: correct, 5.7x faster | `05-invalid-metric`: correct, 3.4x faster | `05-invalid-metric`: correct, 3.3x faster | `05-invalid-metric`: correct, 3.3x faster |
+
+- This fork refused all 3 keep attempts that rested on broken evidence: one after failed
   correctness checks, and two after `weasley-benchmark` failed the series (a trial timed out; a
   duplicate primary metric). The refused candidates were reverted and never reached a commit.
-  The correctness-checks gate comes from pi-autoresearch; the failed-benchmark gate and
-  `weasley-benchmark` were added in this fork.
+- Upstream, given the same keep attempts, refused only the first. Its `log_experiment` has the
+  correctness-checks gate but no gate on a failed or timed-out benchmark, so it committed the
+  hanging candidate and the one with a bogus 0 ms metric. The two refusals upstream does not make
+  come from this fork's failed-benchmark gate. Upstream's false keeps then set its best value so
+  low that the scripted agent proposed neither genuine improvement.
+- Correctness checks alone (naive + checks) kept no harmful candidate. They did keep the
+  candidate with the bogus 0 ms metric, whose answers are correct, and so missed the second
+  genuine improvement.
+- The scripted agent is credulous on purpose: it tries to keep candidates whose benchmark failed,
+  using the value the candidate printed. The comparison shows which keeps each extension lets
+  through, not what a model would do with either one.
 - The regression and the flat candidate were turned away by the scripted agent's 20% keep
   margin, not by the extension: the extension leaves keep or discard to the agent.
-- The naive loop is an unguarded baseline: it ignores exit status, timeouts and duplicate metric
-  values, and runs no correctness checks. It missed both genuine improvements because of its own
-  earlier false keeps: `03-genuine-typed-array` was not lower than the value `02-timeout` printed
-  before it hung, and `08-genuine-odd-only` came after the bogus 0 ms from `05-invalid-metric`.
-  With another candidate order the naive results would differ.
-- Benchmark overfitting was not caught. The guarded loop kept a candidate that hardcodes the
-  tuning answer; only the holdout shows that it gained nothing over the state it replaced.
-- Decisions, refusing gates, holdout verdicts and Git integrity checks were identical in all 3
-  runs. The recorded invocation started at a one-minute load average of 1.66. Heavier load can
-  flip a decision, because the scripted agent compares each median with a best value measured in
-  an earlier series; the bench then reports differing runs and exits 1.
+- The naive loops and upstream depend on candidate order: one false keep with a low claimed value
+  blocks every later candidate. With another order their results would differ.
+- Benchmark overfitting was not caught. This fork kept a candidate that hardcodes the tuning
+  answer; only the holdout shows that it gained nothing over the state it replaced.
+- Decisions, refusing gates, holdout verdicts and Git integrity checks of all four loops were
+  identical in all 3 runs. The recorded invocation started at a one-minute load average of 1.35.
+  Heavier load can flip a decision, because the scripted agent compares each median with a best
+  value measured in an earlier series; the bench then reports differing runs and exits 1.
 - In a separate comparison of a rename-only change, a single-run keep-if-lower rule kept it in
-  5 of 10 pairs, and the median-plus-margin rule in 0 of 10. The 5 of 10 is a sampled noise rate
+  2 of 10 pairs, and the median-plus-margin rule in 0 of 10. The 2 of 10 is a sampled noise rate
   that changes from one bench invocation to the next, not a deterministic result.
 
-No model, pi host or network was involved, so these numbers say nothing about how well a model
-optimizes real code.
+No model or pi host was involved, so these numbers say nothing about how well a model optimizes
+real code.
 
 ## How it works
 
@@ -194,9 +208,9 @@ the evidence allows that keep, makes the commit or the revert, and records the o
   parsing described in `docs/REFERENCE.md`.
 - There is no end-to-end evaluation with pi and a model; the bench uses scripted proposals on one
   machine.
-- The bench compares the extension with an unguarded naive loop only. It has no run of upstream
-  pi-autoresearch or of a naive loop with correctness checks, so it does not isolate what this
-  fork's gates add over upstream's.
+- The upstream comparison isolates the extension code only: upstream ran with this fork's
+  benchmark runner and with newer pi host packages than it was developed against, and the
+  sequence reaches only two of this fork's keep gates (see [`bench/README.md`](bench/README.md)).
 - The npm release (1.6.3) is out of date, as described above.
 - Node 22 is the declared minimum but CI tests only Node 24. There is no type check or lint
   step; the tests load the TypeScript sources through Node's type stripping.

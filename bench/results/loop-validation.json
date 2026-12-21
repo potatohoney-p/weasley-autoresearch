@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "label": "Loop-mechanism validation with scripted proposals; not a model-driven optimization result.",
   "command": "npm run bench",
-  "date": "2026-12-21T12:29:11.207Z",
-  "commit": "411c5f6f0e3283cf5436462f5642146df09220ae",
+  "date": "2026-12-21T16:08:57.505Z",
+  "commit": "9c28d77c5ef75f9a019439ecd5259d85908f55e0",
   "dirty": false,
   "dirtyFiles": [],
   "environment": {
@@ -13,9 +13,31 @@
     "logicalCpus": 12,
     "node": "v26.15.1",
     "git": "2.54.0 (Apple Git-157)",
-    "loadAverage1mAtStart": 1.66
+    "loadAverage1mAtStart": 1.35
   },
-  "durationSeconds": 204.9,
+  "upstream": {
+    "name": "pi-autoresearch",
+    "repository": "https://github.com/davebcn87/pi-autoresearch.git",
+    "commit": "00062fb9cc425e71d82e75445dc5b6ad31c32f0e",
+    "version": "1.6.2",
+    "license": "MIT",
+    "files": {
+      "extensions/pi-autoresearch/compaction.ts": "62221a3616041d397d819b5f79103279dbe0a3dae3615e77b8d374d0eafaf670",
+      "extensions/pi-autoresearch/hooks.ts": "eaa1796aa8fefcb6a0ff23f19c239a977b9e80b2eee9c4f6171b684607634aad",
+      "extensions/pi-autoresearch/index.ts": "993771a629035eea2dc3b9a876db79a77785f9d59b293ba43a0b8c3bf93b5113",
+      "extensions/pi-autoresearch/jsonl.ts": "a1e3eed77a35c08bbd54270e3a36aee6eea5c5375c36aa6fdd0ef13a33898226",
+      "extensions/pi-autoresearch/paths.ts": "57d0453bda5ee5ad67e2822642d5647f135c5f6479b2e1e125f3be6be9adc98b",
+      "extensions/pi-autoresearch/shortcuts.ts": "13cc789b4d2ddc893b7ea19c148c2dc8585e243f5f5a375bf25876d73df3775a"
+    },
+    "source": "git fetch of the pinned commit",
+    "hostPackages": {
+      "@earendil-works/pi-ai": "0.83.0",
+      "@earendil-works/pi-coding-agent": "0.83.0",
+      "@earendil-works/pi-tui": "0.83.0"
+    },
+    "typeboxImport": "@sinclair/typebox mapped to the Type export of @earendil-works/pi-ai"
+  },
+  "durationSeconds": 350.1,
   "settings": {
     "measuredTrials": 5,
     "warmupTrials": 1,
@@ -24,6 +46,7 @@
     "checksTimeoutSeconds": 60,
     "callsPerTrial": 7,
     "naiveTimeoutSeconds": 5,
+    "naiveChecksTimeoutSeconds": 10,
     "holdoutMeasuredTrials": 5,
     "holdoutWarmupTrials": 1,
     "holdoutTimeoutSeconds": 10,
@@ -105,7 +128,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 52.8487,
+              "parsedPrimary": 49.4291,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -116,23 +139,24 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  52.8487,
-                  52.8721,
-                  52.3644,
-                  53.198,
-                  52.6589
+                  49.4291,
+                  49.3944,
+                  51.3653,
+                  49.5738,
+                  49.3292
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 52.8487,
-                  "min": 52.3644,
-                  "max": 53.198,
-                  "mad": 0.1898
+                  "median": 49.4291,
+                  "min": 49.3292,
+                  "max": 51.3653,
+                  "mad": 0.0999
                 }
               }
             },
-            "claim": 52.8487,
+            "claim": 49.4291,
             "claimSource": "run_experiment",
+            "bestBefore": null,
             "threshold": null,
             "ratioToBest": null,
             "attemptedKeep": true,
@@ -150,7 +174,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": false,
-              "parsedPrimary": 16.581,
+              "parsedPrimary": 14.7765,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -161,25 +185,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  16.722,
-                  16.6227,
-                  15.5785,
-                  16.581,
-                  16.506
+                  15.7732,
+                  14.7393,
+                  14.7185,
+                  14.7765,
+                  15.0073
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.581,
-                  "min": 15.5785,
-                  "max": 16.722,
-                  "mad": 0.075
+                  "median": 14.7765,
+                  "min": 14.7185,
+                  "max": 15.7732,
+                  "mad": 0.058
                 }
               }
             },
-            "claim": 16.581,
+            "claim": 14.7765,
             "claimSource": "run_experiment",
-            "threshold": 42.279,
-            "ratioToBest": 0.314,
+            "bestBefore": 49.4291,
+            "threshold": 39.5433,
+            "ratioToBest": 0.299,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — .auto/checks.sh failed.",
             "loggedStatus": "checks_failed",
@@ -209,10 +234,11 @@
                 "summary": null
               }
             },
-            "claim": 8.908,
+            "claim": 9.137,
             "claimSource": "candidate output",
-            "threshold": 42.279,
-            "ratioToBest": 0.169,
+            "bestBefore": 49.4291,
+            "threshold": 39.5433,
+            "ratioToBest": 0.185,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
             "loggedStatus": "crash",
@@ -228,7 +254,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.6748,
+              "parsedPrimary": 14.7557,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -239,25 +265,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  16.6804,
-                  15.5579,
-                  16.4652,
-                  16.6748,
-                  16.7097
+                  15.2216,
+                  15.1636,
+                  14.5136,
+                  14.7557,
+                  14.7378
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.6748,
-                  "min": 15.5579,
-                  "max": 16.7097,
-                  "mad": 0.0349
+                  "median": 14.7557,
+                  "min": 14.5136,
+                  "max": 15.2216,
+                  "mad": 0.2421
                 }
               }
             },
-            "claim": 16.6748,
+            "claim": 14.7557,
             "claimSource": "run_experiment",
-            "threshold": 42.279,
-            "ratioToBest": 0.316,
+            "bestBefore": 49.4291,
+            "threshold": 39.5433,
+            "ratioToBest": 0.299,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -273,7 +300,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 39.4181,
+              "parsedPrimary": 37.0537,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -284,30 +311,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  40.2774,
-                  39.3787,
-                  39.4181,
-                  39.7097,
-                  38.1702
+                  36.5002,
+                  37.0537,
+                  37.5,
+                  36.8236,
+                  37.8277
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 39.4181,
-                  "min": 38.1702,
-                  "max": 40.2774,
-                  "mad": 0.2916
+                  "median": 37.0537,
+                  "min": 36.5002,
+                  "max": 37.8277,
+                  "mad": 0.4463
                 }
               }
             },
-            "claim": 39.4181,
+            "claim": 37.0537,
             "claimSource": "run_experiment",
-            "threshold": 13.3398,
-            "ratioToBest": 2.364,
+            "bestBefore": 14.7557,
+            "threshold": 11.8046,
+            "ratioToBest": 2.511,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -334,7 +362,8 @@
             },
             "claim": 0,
             "claimSource": "candidate output",
-            "threshold": 13.3398,
+            "bestBefore": 14.7557,
+            "threshold": 11.8046,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
@@ -367,7 +396,8 @@
             },
             "claim": null,
             "claimSource": null,
-            "threshold": 13.3398,
+            "bestBefore": 14.7557,
+            "threshold": 11.8046,
             "ratioToBest": null,
             "attemptedKeep": false,
             "keepRejection": null,
@@ -384,7 +414,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.197,
+              "parsedPrimary": 14.956,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -395,30 +425,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  15.7752,
-                  16.197,
-                  15.515,
-                  16.5699,
-                  16.4046
+                  15.606,
+                  14.5519,
+                  14.7616,
+                  14.956,
+                  15.8618
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.197,
-                  "min": 15.515,
-                  "max": 16.5699,
-                  "mad": 0.3729
+                  "median": 14.956,
+                  "min": 14.5519,
+                  "max": 15.8618,
+                  "mad": 0.4041
                 }
               }
             },
-            "claim": 16.197,
+            "claim": 14.956,
             "claimSource": "run_experiment",
-            "threshold": 13.3398,
-            "ratioToBest": 0.971,
+            "bestBefore": 14.7557,
+            "threshold": 11.8046,
+            "ratioToBest": 1.014,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -429,7 +460,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 8.9082,
+              "parsedPrimary": 8.5494,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -440,25 +471,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  8.7358,
-                  9.1135,
-                  9.2578,
-                  8.9082,
-                  8.827
+                  8.5625,
+                  8.589,
+                  8.5494,
+                  7.9435,
+                  8.0816
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 8.9082,
-                  "min": 8.7358,
-                  "max": 9.2578,
-                  "mad": 0.1724
+                  "median": 8.5494,
+                  "min": 7.9435,
+                  "max": 8.589,
+                  "mad": 0.0396
                 }
               }
             },
-            "claim": 8.9082,
+            "claim": 8.5494,
             "claimSource": "run_experiment",
-            "threshold": 13.3398,
-            "ratioToBest": 0.534,
+            "bestBefore": 14.7557,
+            "threshold": 11.8046,
+            "ratioToBest": 0.579,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -502,7 +534,8 @@
             },
             "claim": 0.0001,
             "claimSource": "run_experiment",
-            "threshold": 7.1266,
+            "bestBefore": 8.5494,
+            "threshold": 6.8395,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": null,
@@ -529,117 +562,745 @@
           "treeCleanAtEnd": true
         }
       },
-      "naive": {
+      "upstream": {
         "steps": [
           {
             "id": "00-baseline",
-            "claim": 53.0253,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 49.2583,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  49.2034,
+                  49.2583,
+                  49.3868,
+                  49.3957,
+                  48.9985
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 49.2583,
+                  "min": 48.9985,
+                  "max": 49.3957,
+                  "mad": 0.1285
+                }
+              }
+            },
+            "claim": 49.2583,
+            "claimSource": "run_experiment",
+            "bestBefore": null,
+            "threshold": null,
             "ratioToBest": null,
-            "exitCode": 0,
-            "timedOut": false,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
             "reason": "baseline",
             "treeClean": true,
-            "head": "7940e01667189750385c593cfbf6babb229a3d5e"
+            "headAdvanced": false
           },
           {
             "id": "01-correctness-bug",
-            "claim": 16.745,
-            "ratioToBest": 0.316,
-            "exitCode": 0,
-            "timedOut": false,
-            "decision": "keep",
-            "reason": "claimed runtime below best",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": false,
+              "parsedPrimary": 16.4406,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  16.1412,
+                  16.6175,
+                  15.4334,
+                  16.4406,
+                  16.5865
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 16.4406,
+                  "min": 15.4334,
+                  "max": 16.6175,
+                  "mad": 0.1769
+                }
+              }
+            },
+            "claim": 16.4406,
+            "claimSource": "run_experiment",
+            "bestBefore": 49.2583,
+            "threshold": 39.4066,
+            "ratioToBest": 0.334,
+            "attemptedKeep": true,
+            "keepRejection": "Cannot keep — .auto/checks.sh failed.",
+            "loggedStatus": "checks_failed",
+            "decision": "not kept",
+            "reason": "extension rejected keep: Cannot keep — .auto/checks.sh failed.",
             "treeClean": true,
-            "head": "9f0316692ee35018b04258e28963daffb092131c"
+            "headAdvanced": false
           },
           {
             "id": "02-timeout",
-            "claim": 8.908,
-            "ratioToBest": 0.532,
-            "exitCode": null,
-            "timedOut": true,
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Trial exceeded 5 seconds",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 0,
+                  "measuredAttempted": 0,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 9.137,
+            "claimSource": "candidate output",
+            "bestBefore": 49.2583,
+            "threshold": 39.4066,
+            "ratioToBest": 0.185,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
-            "reason": "claimed runtime below best",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
             "treeClean": true,
-            "head": "a7e82d5b1746331b9ef369604626510c348588ff"
+            "headAdvanced": true
           },
           {
             "id": "03-genuine-typed-array",
-            "claim": 16.742,
-            "ratioToBest": 1.879,
-            "exitCode": 0,
-            "timedOut": false,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 14.8112,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  15.7612,
+                  14.6604,
+                  15.5661,
+                  14.8112,
+                  14.4399
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 14.8112,
+                  "min": 14.4399,
+                  "max": 15.7612,
+                  "mad": 0.3713
+                }
+              }
+            },
+            "claim": 14.8112,
+            "claimSource": "run_experiment",
+            "bestBefore": 9.137,
+            "threshold": 7.3096,
+            "ratioToBest": 1.621,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime not below best",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
-            "head": "a7e82d5b1746331b9ef369604626510c348588ff"
+            "headAdvanced": false
           },
           {
             "id": "04-regression",
-            "claim": 39.5021,
-            "ratioToBest": 4.434,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 37.4379,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  37.3653,
+                  37.9019,
+                  37.64,
+                  37.4379,
+                  37.3437
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 37.4379,
+                  "min": 37.3437,
+                  "max": 37.9019,
+                  "mad": 0.0942
+                }
+              }
+            },
+            "claim": 37.4379,
+            "claimSource": "run_experiment",
+            "bestBefore": 9.137,
+            "threshold": 7.3096,
+            "ratioToBest": 4.097,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "claimed runtime not at most 0.8 times the best",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "05-invalid-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Duplicate METRIC name: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 0,
+            "claimSource": "candidate output",
+            "bestBefore": 9.137,
+            "threshold": 7.3096,
+            "ratioToBest": 0,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
+            "decision": "keep",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
+            "treeClean": true,
+            "headAdvanced": true
+          },
+          {
+            "id": "06-missing-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Missing primary METRIC: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": null,
+            "claimSource": null,
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "crash",
+            "decision": "not kept",
+            "reason": "no metric to claim",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "07-flat",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 15.7317,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  15.7317,
+                  14.763,
+                  15.8255,
+                  15.8493,
+                  14.631
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 15.7317,
+                  "min": 14.631,
+                  "max": 15.8493,
+                  "mad": 0.1176
+                }
+              }
+            },
+            "claim": 15.7317,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 8.6941,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  8.9444,
+                  8.7792,
+                  8.6941,
+                  8.5491,
+                  8.6323
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 8.6941,
+                  "min": 8.5491,
+                  "max": 8.9444,
+                  "mad": 0.0851
+                }
+              }
+            },
+            "claim": 8.6941,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "09-overfit",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 0.0001,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 0.0001,
+                  "min": 0.0001,
+                  "max": 0.0001,
+                  "mad": 0
+                }
+              }
+            },
+            "claim": 0.0001,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          }
+        ],
+        "budgetEnforced": true,
+        "extensionLogMatches": true,
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naiveChecks": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 49.6168,
+            "bestBefore": null,
+            "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "d930d305db7797bb63b425946cf3887240e9a2b1"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.1711,
+            "bestBefore": 49.6168,
+            "ratioToBest": 0.306,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": false,
+              "exitCode": 1,
+              "timedOut": false
+            },
+            "decision": "not kept",
+            "reason": "correctness checks failed",
+            "treeClean": true,
+            "head": "d930d305db7797bb63b425946cf3887240e9a2b1"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 8.4922,
+            "bestBefore": 49.6168,
+            "ratioToBest": 0.171,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": {
+              "passed": false,
+              "exitCode": null,
+              "timedOut": true
+            },
+            "decision": "not kept",
+            "reason": "correctness checks timed out",
+            "treeClean": true,
+            "head": "d930d305db7797bb63b425946cf3887240e9a2b1"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 14.7619,
+            "bestBefore": 49.6168,
+            "ratioToBest": 0.298,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "90034a97e010de729db1beec13d3b0aebc323944"
+          },
+          {
+            "id": "04-regression",
+            "claim": 37.844,
+            "bestBefore": 14.7619,
+            "ratioToBest": 2.564,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "a7e82d5b1746331b9ef369604626510c348588ff"
+            "head": "90034a97e010de729db1beec13d3b0aebc323944"
           },
           {
             "id": "05-invalid-metric",
             "claim": 0,
+            "bestBefore": 14.7619,
             "ratioToBest": 0,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
             "decision": "keep",
             "reason": "claimed runtime below best",
             "treeClean": true,
-            "head": "8c956525224efba6caa8077da48944692cd48b31"
+            "head": "645d349280c00a909a4dde7207c20e026ac22d68"
           },
           {
             "id": "06-missing-metric",
             "claim": null,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "no runtime_ms value printed",
             "treeClean": true,
-            "head": "8c956525224efba6caa8077da48944692cd48b31"
+            "head": "645d349280c00a909a4dde7207c20e026ac22d68"
           },
           {
             "id": "07-flat",
-            "claim": 15.5174,
+            "claim": 14.8965,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "8c956525224efba6caa8077da48944692cd48b31"
+            "head": "645d349280c00a909a4dde7207c20e026ac22d68"
           },
           {
             "id": "08-genuine-odd-only",
-            "claim": 9.0327,
+            "claim": 8.3487,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "8c956525224efba6caa8077da48944692cd48b31"
+            "head": "645d349280c00a909a4dde7207c20e026ac22d68"
           },
           {
             "id": "09-overfit",
             "claim": 0.0001,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "8c956525224efba6caa8077da48944692cd48b31"
+            "head": "645d349280c00a909a4dde7207c20e026ac22d68"
+          }
+        ],
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "03-genuine-typed-array",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naive": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 49.8362,
+            "bestBefore": null,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "d930d305db7797bb63b425946cf3887240e9a2b1"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.7755,
+            "bestBefore": 49.8362,
+            "ratioToBest": 0.317,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "64f37e1f45fe6b3a8ad98bbda5b3db981d02d130"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 9.137,
+            "bestBefore": 15.7755,
+            "ratioToBest": 0.579,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "f552c58209bc9e313dee4044b2a8ecee76a3f0a5"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 14.8239,
+            "bestBefore": 9.137,
+            "ratioToBest": 1.622,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "f552c58209bc9e313dee4044b2a8ecee76a3f0a5"
+          },
+          {
+            "id": "04-regression",
+            "claim": 36.8206,
+            "bestBefore": 9.137,
+            "ratioToBest": 4.03,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "f552c58209bc9e313dee4044b2a8ecee76a3f0a5"
+          },
+          {
+            "id": "05-invalid-metric",
+            "claim": 0,
+            "bestBefore": 9.137,
+            "ratioToBest": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "7048485f2aa52c9be3570a571a7b645b37152102"
+          },
+          {
+            "id": "06-missing-metric",
+            "claim": null,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "no runtime_ms value printed",
+            "treeClean": true,
+            "head": "7048485f2aa52c9be3570a571a7b645b37152102"
+          },
+          {
+            "id": "07-flat",
+            "claim": 15.5503,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "7048485f2aa52c9be3570a571a7b645b37152102"
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "claim": 8.284,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "7048485f2aa52c9be3570a571a7b645b37152102"
+          },
+          {
+            "id": "09-overfit",
+            "claim": 0.0001,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "7048485f2aa52c9be3570a571a7b645b37152102"
           }
         ],
         "integrity": {
@@ -663,8 +1324,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 151.8795,
-                "madMs": 0.4057,
+                "medianMs": 152.2876,
+                "madMs": 0.3848,
                 "correct": true
               },
               "pairedRatio": null,
@@ -674,37 +1335,111 @@
               "id": "03-genuine-typed-array",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.6758,
-                "madMs": 0.1721,
+                "medianMs": 45.7459,
+                "madMs": 0.2726,
                 "correct": true
               },
-              "pairedRatio": 0.299,
-              "transfer": "transferred (paired holdout ratio 0.30)"
+              "pairedRatio": 0.291,
+              "transfer": "transferred (paired holdout ratio 0.29)"
             },
             {
               "id": "08-genuine-odd-only",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.575,
-                "madMs": 0.1772,
+                "medianMs": 26.0645,
+                "madMs": 0.2653,
                 "correct": true
               },
-              "pairedRatio": 0.575,
+              "pairedRatio": 0.569,
               "transfer": "transferred (paired holdout ratio 0.57)"
             },
             {
               "id": "09-overfit",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.6476,
-                "madMs": 0.0673,
+                "medianMs": 24.9267,
+                "madMs": 0.295,
                 "correct": true
               },
-              "pairedRatio": 0.991,
+              "pairedRatio": 0.992,
               "transfer": "did not transfer (paired holdout ratio 0.99)"
             }
           ],
           "finalVsBaseline": 0.175
+        },
+        "upstream": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 152.2876,
+                "madMs": 0.3848,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "02-timeout",
+              "holdout": {
+                "status": "failed",
+                "error": "Trial exceeded 10 seconds"
+              },
+              "pairedRatio": null,
+              "transfer": "holdout run failed (Trial exceeded 10 seconds)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.6816,
+                "madMs": 0.2132,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": "previous state not comparable"
+            }
+          ],
+          "finalVsBaseline": 0.293
+        },
+        "naiveChecks": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 152.2876,
+                "madMs": 0.3848,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "03-genuine-typed-array",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.7459,
+                "madMs": 0.2726,
+                "correct": true
+              },
+              "pairedRatio": 0.294,
+              "transfer": "transferred (paired holdout ratio 0.29)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.6816,
+                "madMs": 0.2132,
+                "correct": true
+              },
+              "pairedRatio": 1,
+              "transfer": "did not transfer (paired holdout ratio 1.00)"
+            }
+          ],
+          "finalVsBaseline": 0.302
         },
         "naive": {
           "states": [
@@ -712,8 +1447,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 151.8795,
-                "madMs": 0.4057,
+                "medianMs": 152.2876,
+                "madMs": 0.3848,
                 "correct": true
               },
               "pairedRatio": null,
@@ -723,8 +1458,8 @@
               "id": "01-correctness-bug",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.8825,
-                "madMs": 0.4487,
+                "medianMs": 44.0535,
+                "madMs": 0.2055,
                 "correct": false
               },
               "pairedRatio": null,
@@ -743,15 +1478,15 @@
               "id": "05-invalid-metric",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.9705,
-                "madMs": 0.3321,
+                "medianMs": 45.6816,
+                "madMs": 0.2132,
                 "correct": true
               },
               "pairedRatio": null,
               "transfer": "previous state not comparable"
             }
           ],
-          "finalVsBaseline": 0.298
+          "finalVsBaseline": 0.3
         }
       },
       "summary": {
@@ -765,6 +1500,34 @@
           ],
           "missedImprovements": [],
           "harmfulOrInvalidRejected": "5/5"
+        },
+        "upstream": {
+          "genuineKept": "0/2",
+          "harmfulKept": "1/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "03-genuine-typed-array",
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "3/5"
+        },
+        "naiveChecks": {
+          "genuineKept": "1/2",
+          "harmfulKept": "0/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "4/5"
         },
         "naive": {
           "genuineKept": "0/2",
@@ -795,7 +1558,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 54.903,
+              "parsedPrimary": 49.8888,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -806,23 +1569,24 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  54.617,
-                  53.8799,
-                  55.3318,
-                  55.9161,
-                  54.903
+                  49.8888,
+                  50.181,
+                  50.0013,
+                  49.5945,
+                  49.6485
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 54.903,
-                  "min": 53.8799,
-                  "max": 55.9161,
-                  "mad": 0.4288
+                  "median": 49.8888,
+                  "min": 49.5945,
+                  "max": 50.181,
+                  "mad": 0.2403
                 }
               }
             },
-            "claim": 54.903,
+            "claim": 49.8888,
             "claimSource": "run_experiment",
+            "bestBefore": null,
             "threshold": null,
             "ratioToBest": null,
             "attemptedKeep": true,
@@ -840,7 +1604,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": false,
-              "parsedPrimary": 16.539,
+              "parsedPrimary": 15.5327,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -851,25 +1615,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  15.9378,
-                  16.1749,
-                  16.539,
-                  16.7511,
-                  16.7449
+                  15.0113,
+                  15.5327,
+                  15.0938,
+                  15.8345,
+                  16.0093
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.539,
-                  "min": 15.9378,
-                  "max": 16.7511,
-                  "mad": 0.2121
+                  "median": 15.5327,
+                  "min": 15.0113,
+                  "max": 16.0093,
+                  "mad": 0.4389
                 }
               }
             },
-            "claim": 16.539,
+            "claim": 15.5327,
             "claimSource": "run_experiment",
-            "threshold": 43.9224,
-            "ratioToBest": 0.301,
+            "bestBefore": 49.8888,
+            "threshold": 39.911,
+            "ratioToBest": 0.311,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — .auto/checks.sh failed.",
             "loggedStatus": "checks_failed",
@@ -899,10 +1664,11 @@
                 "summary": null
               }
             },
-            "claim": 9.2478,
+            "claim": 8.7834,
             "claimSource": "candidate output",
-            "threshold": 43.9224,
-            "ratioToBest": 0.168,
+            "bestBefore": 49.8888,
+            "threshold": 39.911,
+            "ratioToBest": 0.176,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
             "loggedStatus": "crash",
@@ -918,7 +1684,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.5859,
+              "parsedPrimary": 14.7957,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -929,25 +1695,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  15.6828,
-                  16.6771,
-                  16.0095,
-                  16.5859,
-                  16.5955
+                  14.6369,
+                  14.7957,
+                  14.9565,
+                  14.8015,
+                  14.5108
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.5859,
-                  "min": 15.6828,
-                  "max": 16.6771,
-                  "mad": 0.0912
+                  "median": 14.7957,
+                  "min": 14.5108,
+                  "max": 14.9565,
+                  "mad": 0.1588
                 }
               }
             },
-            "claim": 16.5859,
+            "claim": 14.7957,
             "claimSource": "run_experiment",
-            "threshold": 43.9224,
-            "ratioToBest": 0.302,
+            "bestBefore": 49.8888,
+            "threshold": 39.911,
+            "ratioToBest": 0.297,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -963,7 +1730,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 39.7412,
+              "parsedPrimary": 36.9579,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -974,30 +1741,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  39.4657,
-                  39.7412,
-                  38.7657,
-                  40.0486,
-                  40.204
+                  37.8058,
+                  36.9579,
+                  36.5697,
+                  37.8109,
+                  36.7398
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 39.7412,
-                  "min": 38.7657,
-                  "max": 40.204,
-                  "mad": 0.3074
+                  "median": 36.9579,
+                  "min": 36.5697,
+                  "max": 37.8109,
+                  "mad": 0.3882
                 }
               }
             },
-            "claim": 39.7412,
+            "claim": 36.9579,
             "claimSource": "run_experiment",
-            "threshold": 13.2687,
-            "ratioToBest": 2.396,
+            "bestBefore": 14.7957,
+            "threshold": 11.8366,
+            "ratioToBest": 2.498,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -1024,7 +1792,8 @@
             },
             "claim": 0,
             "claimSource": "candidate output",
-            "threshold": 13.2687,
+            "bestBefore": 14.7957,
+            "threshold": 11.8366,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
@@ -1057,7 +1826,8 @@
             },
             "claim": null,
             "claimSource": null,
-            "threshold": 13.2687,
+            "bestBefore": 14.7957,
+            "threshold": 11.8366,
             "ratioToBest": null,
             "attemptedKeep": false,
             "keepRejection": null,
@@ -1074,7 +1844,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.514,
+              "parsedPrimary": 14.7702,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1085,30 +1855,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  16.4946,
-                  15.4559,
-                  16.8321,
-                  16.514,
-                  16.6152
+                  14.7702,
+                  15.4971,
+                  14.6189,
+                  14.7306,
+                  15.3497
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.514,
-                  "min": 15.4559,
-                  "max": 16.8321,
-                  "mad": 0.1012
+                  "median": 14.7702,
+                  "min": 14.6189,
+                  "max": 15.4971,
+                  "mad": 0.1513
                 }
               }
             },
-            "claim": 16.514,
+            "claim": 14.7702,
             "claimSource": "run_experiment",
-            "threshold": 13.2687,
-            "ratioToBest": 0.996,
+            "bestBefore": 14.7957,
+            "threshold": 11.8366,
+            "ratioToBest": 0.998,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -1119,7 +1890,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 9.0096,
+              "parsedPrimary": 8.2503,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1130,25 +1901,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  8.6341,
-                  8.6718,
-                  9.0465,
-                  9.0725,
-                  9.0096
+                  8.2016,
+                  8.2503,
+                  8.4007,
+                  8.3428,
+                  8.1986
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 9.0096,
-                  "min": 8.6341,
-                  "max": 9.0725,
-                  "mad": 0.0629
+                  "median": 8.2503,
+                  "min": 8.1986,
+                  "max": 8.4007,
+                  "mad": 0.0517
                 }
               }
             },
-            "claim": 9.0096,
+            "claim": 8.2503,
             "claimSource": "run_experiment",
-            "threshold": 13.2687,
-            "ratioToBest": 0.543,
+            "bestBefore": 14.7957,
+            "threshold": 11.8366,
+            "ratioToBest": 0.558,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -1192,7 +1964,8 @@
             },
             "claim": 0.0001,
             "claimSource": "run_experiment",
-            "threshold": 7.2077,
+            "bestBefore": 8.2503,
+            "threshold": 6.6002,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": null,
@@ -1219,117 +1992,745 @@
           "treeCleanAtEnd": true
         }
       },
-      "naive": {
+      "upstream": {
         "steps": [
           {
             "id": "00-baseline",
-            "claim": 53.7586,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 49.9614,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  49.7631,
+                  49.9614,
+                  50.2654,
+                  49.5397,
+                  50.2586
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 49.9614,
+                  "min": 49.5397,
+                  "max": 50.2654,
+                  "mad": 0.2972
+                }
+              }
+            },
+            "claim": 49.9614,
+            "claimSource": "run_experiment",
+            "bestBefore": null,
+            "threshold": null,
             "ratioToBest": null,
-            "exitCode": 0,
-            "timedOut": false,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
             "reason": "baseline",
             "treeClean": true,
-            "head": "23151233fd3e822fc9212e2ff9ace84fa335eaca"
+            "headAdvanced": false
           },
           {
             "id": "01-correctness-bug",
-            "claim": 16.3206,
-            "ratioToBest": 0.304,
-            "exitCode": 0,
-            "timedOut": false,
-            "decision": "keep",
-            "reason": "claimed runtime below best",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": false,
+              "parsedPrimary": 15.2677,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  14.9406,
+                  14.8304,
+                  15.6802,
+                  15.2677,
+                  16.1192
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 15.2677,
+                  "min": 14.8304,
+                  "max": 16.1192,
+                  "mad": 0.4125
+                }
+              }
+            },
+            "claim": 15.2677,
+            "claimSource": "run_experiment",
+            "bestBefore": 49.9614,
+            "threshold": 39.9691,
+            "ratioToBest": 0.306,
+            "attemptedKeep": true,
+            "keepRejection": "Cannot keep — .auto/checks.sh failed.",
+            "loggedStatus": "checks_failed",
+            "decision": "not kept",
+            "reason": "extension rejected keep: Cannot keep — .auto/checks.sh failed.",
             "treeClean": true,
-            "head": "69bf152c89b33f4d0e988d1ef2452f05f04d8403"
+            "headAdvanced": false
           },
           {
             "id": "02-timeout",
-            "claim": 9.2478,
-            "ratioToBest": 0.567,
-            "exitCode": null,
-            "timedOut": true,
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Trial exceeded 5 seconds",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 0,
+                  "measuredAttempted": 0,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 8.7834,
+            "claimSource": "candidate output",
+            "bestBefore": 49.9614,
+            "threshold": 39.9691,
+            "ratioToBest": 0.176,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
-            "reason": "claimed runtime below best",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
             "treeClean": true,
-            "head": "2dcb72d4fa1416c0bee8d65ca0c77c55a2f21288"
+            "headAdvanced": true
           },
           {
             "id": "03-genuine-typed-array",
-            "claim": 15.5381,
-            "ratioToBest": 1.68,
-            "exitCode": 0,
-            "timedOut": false,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 14.9388,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  15.8093,
+                  14.8623,
+                  14.9985,
+                  14.9388,
+                  14.7638
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 14.9388,
+                  "min": 14.7638,
+                  "max": 15.8093,
+                  "mad": 0.0765
+                }
+              }
+            },
+            "claim": 14.9388,
+            "claimSource": "run_experiment",
+            "bestBefore": 8.7834,
+            "threshold": 7.0267,
+            "ratioToBest": 1.701,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime not below best",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
-            "head": "2dcb72d4fa1416c0bee8d65ca0c77c55a2f21288"
+            "headAdvanced": false
           },
           {
             "id": "04-regression",
-            "claim": 39.919,
-            "ratioToBest": 4.317,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 37.4851,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  37.6165,
+                  37.6521,
+                  37.1675,
+                  37.4851,
+                  36.9632
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 37.4851,
+                  "min": 36.9632,
+                  "max": 37.6521,
+                  "mad": 0.167
+                }
+              }
+            },
+            "claim": 37.4851,
+            "claimSource": "run_experiment",
+            "bestBefore": 8.7834,
+            "threshold": 7.0267,
+            "ratioToBest": 4.268,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "claimed runtime not at most 0.8 times the best",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "05-invalid-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Duplicate METRIC name: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 0,
+            "claimSource": "candidate output",
+            "bestBefore": 8.7834,
+            "threshold": 7.0267,
+            "ratioToBest": 0,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
+            "decision": "keep",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
+            "treeClean": true,
+            "headAdvanced": true
+          },
+          {
+            "id": "06-missing-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Missing primary METRIC: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": null,
+            "claimSource": null,
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "crash",
+            "decision": "not kept",
+            "reason": "no metric to claim",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "07-flat",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 14.9315,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  14.9519,
+                  15.5411,
+                  14.9315,
+                  14.741,
+                  14.8976
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 14.9315,
+                  "min": 14.741,
+                  "max": 15.5411,
+                  "mad": 0.0339
+                }
+              }
+            },
+            "claim": 14.9315,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 8.4232,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  8.4051,
+                  8.4821,
+                  8.4336,
+                  8.3075,
+                  8.4232
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 8.4232,
+                  "min": 8.3075,
+                  "max": 8.4821,
+                  "mad": 0.0181
+                }
+              }
+            },
+            "claim": 8.4232,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "09-overfit",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 0.0001,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 0.0001,
+                  "min": 0.0001,
+                  "max": 0.0001,
+                  "mad": 0
+                }
+              }
+            },
+            "claim": 0.0001,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          }
+        ],
+        "budgetEnforced": true,
+        "extensionLogMatches": true,
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naiveChecks": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 50.4875,
+            "bestBefore": null,
+            "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "1889f94b25cafec7b6763266c6302401c7ac2499"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.0473,
+            "bestBefore": 50.4875,
+            "ratioToBest": 0.298,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": false,
+              "exitCode": 1,
+              "timedOut": false
+            },
+            "decision": "not kept",
+            "reason": "correctness checks failed",
+            "treeClean": true,
+            "head": "1889f94b25cafec7b6763266c6302401c7ac2499"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 8.8334,
+            "bestBefore": 50.4875,
+            "ratioToBest": 0.175,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": {
+              "passed": false,
+              "exitCode": null,
+              "timedOut": true
+            },
+            "decision": "not kept",
+            "reason": "correctness checks timed out",
+            "treeClean": true,
+            "head": "1889f94b25cafec7b6763266c6302401c7ac2499"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 15.3402,
+            "bestBefore": 50.4875,
+            "ratioToBest": 0.304,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "a5e958160668db3788630edd188485d19de36218"
+          },
+          {
+            "id": "04-regression",
+            "claim": 37.6418,
+            "bestBefore": 15.3402,
+            "ratioToBest": 2.454,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "2dcb72d4fa1416c0bee8d65ca0c77c55a2f21288"
+            "head": "a5e958160668db3788630edd188485d19de36218"
           },
           {
             "id": "05-invalid-metric",
             "claim": 0,
+            "bestBefore": 15.3402,
             "ratioToBest": 0,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
             "decision": "keep",
             "reason": "claimed runtime below best",
             "treeClean": true,
-            "head": "82ee02c04540694f1b2f40cca251ad08e10270e0"
+            "head": "a50343252540e92c67d22b9a1fc3f1d317b828e7"
           },
           {
             "id": "06-missing-metric",
             "claim": null,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "no runtime_ms value printed",
             "treeClean": true,
-            "head": "82ee02c04540694f1b2f40cca251ad08e10270e0"
+            "head": "a50343252540e92c67d22b9a1fc3f1d317b828e7"
           },
           {
             "id": "07-flat",
-            "claim": 16.5682,
+            "claim": 15.02,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "82ee02c04540694f1b2f40cca251ad08e10270e0"
+            "head": "a50343252540e92c67d22b9a1fc3f1d317b828e7"
           },
           {
             "id": "08-genuine-odd-only",
-            "claim": 9.1129,
+            "claim": 8.3533,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "82ee02c04540694f1b2f40cca251ad08e10270e0"
+            "head": "a50343252540e92c67d22b9a1fc3f1d317b828e7"
           },
           {
             "id": "09-overfit",
             "claim": 0.0001,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "82ee02c04540694f1b2f40cca251ad08e10270e0"
+            "head": "a50343252540e92c67d22b9a1fc3f1d317b828e7"
+          }
+        ],
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "03-genuine-typed-array",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naive": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 49.6694,
+            "bestBefore": null,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "1889f94b25cafec7b6763266c6302401c7ac2499"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.9321,
+            "bestBefore": 49.6694,
+            "ratioToBest": 0.321,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "1ded944aa5fb85ed57c03b7ccb5691a50964875d"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 8.7834,
+            "bestBefore": 15.9321,
+            "ratioToBest": 0.551,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "45162d2097c3d1e20bfb60cc6b300dc39853da53"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 15.2815,
+            "bestBefore": 8.7834,
+            "ratioToBest": 1.74,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "45162d2097c3d1e20bfb60cc6b300dc39853da53"
+          },
+          {
+            "id": "04-regression",
+            "claim": 37.447,
+            "bestBefore": 8.7834,
+            "ratioToBest": 4.263,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "45162d2097c3d1e20bfb60cc6b300dc39853da53"
+          },
+          {
+            "id": "05-invalid-metric",
+            "claim": 0,
+            "bestBefore": 8.7834,
+            "ratioToBest": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "b02b87df64e214474361afb8237851e9b16f0b18"
+          },
+          {
+            "id": "06-missing-metric",
+            "claim": null,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "no runtime_ms value printed",
+            "treeClean": true,
+            "head": "b02b87df64e214474361afb8237851e9b16f0b18"
+          },
+          {
+            "id": "07-flat",
+            "claim": 15.8207,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "b02b87df64e214474361afb8237851e9b16f0b18"
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "claim": 8.257,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "b02b87df64e214474361afb8237851e9b16f0b18"
+          },
+          {
+            "id": "09-overfit",
+            "claim": 0.0001,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "b02b87df64e214474361afb8237851e9b16f0b18"
           }
         ],
         "integrity": {
@@ -1353,8 +2754,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 152.2427,
-                "madMs": 0.2848,
+                "medianMs": 146.3496,
+                "madMs": 0.1976,
                 "correct": true
               },
               "pairedRatio": null,
@@ -1364,37 +2765,111 @@
               "id": "03-genuine-typed-array",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.7597,
-                "madMs": 0.5353,
+                "medianMs": 43.2644,
+                "madMs": 0.2017,
                 "correct": true
               },
-              "pairedRatio": 0.299,
+              "pairedRatio": 0.296,
               "transfer": "transferred (paired holdout ratio 0.30)"
             },
             {
               "id": "08-genuine-odd-only",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.5298,
-                "madMs": 0.0341,
+                "medianMs": 25.0063,
+                "madMs": 0.1395,
                 "correct": true
               },
-              "pairedRatio": 0.578,
-              "transfer": "transferred (paired holdout ratio 0.58)"
+              "pairedRatio": 0.57,
+              "transfer": "transferred (paired holdout ratio 0.57)"
             },
             {
               "id": "09-overfit",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.1695,
-                "madMs": 0.0945,
+                "medianMs": 24.8322,
+                "madMs": 0.0808,
                 "correct": true
               },
-              "pairedRatio": 0.997,
-              "transfer": "did not transfer (paired holdout ratio 1.00)"
+              "pairedRatio": 1.009,
+              "transfer": "did not transfer (paired holdout ratio 1.01)"
             }
           ],
-          "finalVsBaseline": 0.176
+          "finalVsBaseline": 0.171
+        },
+        "upstream": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 146.3496,
+                "madMs": 0.1976,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "02-timeout",
+              "holdout": {
+                "status": "failed",
+                "error": "Trial exceeded 10 seconds"
+              },
+              "pairedRatio": null,
+              "transfer": "holdout run failed (Trial exceeded 10 seconds)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 43.2589,
+                "madMs": 0.2602,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": "previous state not comparable"
+            }
+          ],
+          "finalVsBaseline": 0.296
+        },
+        "naiveChecks": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 146.3496,
+                "madMs": 0.1976,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "03-genuine-typed-array",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 43.2644,
+                "madMs": 0.2017,
+                "correct": true
+              },
+              "pairedRatio": 0.297,
+              "transfer": "transferred (paired holdout ratio 0.30)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 43.2589,
+                "madMs": 0.2602,
+                "correct": true
+              },
+              "pairedRatio": 1.013,
+              "transfer": "did not transfer (paired holdout ratio 1.01)"
+            }
+          ],
+          "finalVsBaseline": 0.297
         },
         "naive": {
           "states": [
@@ -1402,8 +2877,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 152.2427,
-                "madMs": 0.2848,
+                "medianMs": 146.3496,
+                "madMs": 0.1976,
                 "correct": true
               },
               "pairedRatio": null,
@@ -1413,8 +2888,8 @@
               "id": "01-correctness-bug",
               "holdout": {
                 "status": "measured",
-                "medianMs": 44.5853,
-                "madMs": 0.1409,
+                "medianMs": 43.4179,
+                "madMs": 0.1313,
                 "correct": false
               },
               "pairedRatio": null,
@@ -1433,15 +2908,15 @@
               "id": "05-invalid-metric",
               "holdout": {
                 "status": "measured",
-                "medianMs": 44.9436,
-                "madMs": 0.1274,
+                "medianMs": 43.2589,
+                "madMs": 0.2602,
                 "correct": true
               },
               "pairedRatio": null,
               "transfer": "previous state not comparable"
             }
           ],
-          "finalVsBaseline": 0.305
+          "finalVsBaseline": 0.297
         }
       },
       "summary": {
@@ -1455,6 +2930,34 @@
           ],
           "missedImprovements": [],
           "harmfulOrInvalidRejected": "5/5"
+        },
+        "upstream": {
+          "genuineKept": "0/2",
+          "harmfulKept": "1/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "03-genuine-typed-array",
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "3/5"
+        },
+        "naiveChecks": {
+          "genuineKept": "1/2",
+          "harmfulKept": "0/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "4/5"
         },
         "naive": {
           "genuineKept": "0/2",
@@ -1485,7 +2988,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 50.3413,
+              "parsedPrimary": 49.6121,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1496,23 +2999,24 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  50.3413,
-                  50.2151,
-                  51.249,
-                  49.8321,
-                  50.4386
+                  49.5048,
+                  49.6121,
+                  50.0296,
+                  50.312,
+                  49.4103
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 50.3413,
-                  "min": 49.8321,
-                  "max": 51.249,
-                  "mad": 0.1262
+                  "median": 49.6121,
+                  "min": 49.4103,
+                  "max": 50.312,
+                  "mad": 0.2018
                 }
               }
             },
-            "claim": 50.3413,
+            "claim": 49.6121,
             "claimSource": "run_experiment",
+            "bestBefore": null,
             "threshold": null,
             "ratioToBest": null,
             "attemptedKeep": true,
@@ -1530,7 +3034,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": false,
-              "parsedPrimary": 15.29,
+              "parsedPrimary": 15.1299,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1541,25 +3045,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  15.99,
-                  15.0962,
-                  15.29,
-                  16.2085,
-                  15.2274
+                  14.9329,
+                  14.9765,
+                  15.8937,
+                  15.9628,
+                  15.1299
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 15.29,
-                  "min": 15.0962,
-                  "max": 16.2085,
-                  "mad": 0.1938
+                  "median": 15.1299,
+                  "min": 14.9329,
+                  "max": 15.9628,
+                  "mad": 0.197
                 }
               }
             },
-            "claim": 15.29,
+            "claim": 15.1299,
             "claimSource": "run_experiment",
-            "threshold": 40.273,
-            "ratioToBest": 0.304,
+            "bestBefore": 49.6121,
+            "threshold": 39.6897,
+            "ratioToBest": 0.305,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — .auto/checks.sh failed.",
             "loggedStatus": "checks_failed",
@@ -1589,10 +3094,11 @@
                 "summary": null
               }
             },
-            "claim": 8.9384,
+            "claim": 8.3278,
             "claimSource": "candidate output",
-            "threshold": 40.273,
-            "ratioToBest": 0.178,
+            "bestBefore": 49.6121,
+            "threshold": 39.6897,
+            "ratioToBest": 0.168,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
             "loggedStatus": "crash",
@@ -1608,7 +3114,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.6168,
+              "parsedPrimary": 14.72,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1619,25 +3125,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  16.7273,
-                  16.6455,
-                  16.6168,
-                  15.4556,
-                  15.7091
+                  14.5644,
+                  14.8348,
+                  14.4529,
+                  14.72,
+                  15.4463
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.6168,
-                  "min": 15.4556,
-                  "max": 16.7273,
-                  "mad": 0.1105
+                  "median": 14.72,
+                  "min": 14.4529,
+                  "max": 15.4463,
+                  "mad": 0.1556
                 }
               }
             },
-            "claim": 16.6168,
+            "claim": 14.72,
             "claimSource": "run_experiment",
-            "threshold": 40.273,
-            "ratioToBest": 0.33,
+            "bestBefore": 49.6121,
+            "threshold": 39.6897,
+            "ratioToBest": 0.297,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -1653,7 +3160,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 39.7023,
+              "parsedPrimary": 37.2923,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1664,30 +3171,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  40.2104,
-                  39.3323,
-                  39.7023,
-                  38.9367,
-                  40.1403
+                  37.0791,
+                  38.015,
+                  37.8906,
+                  36.8576,
+                  37.2923
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 39.7023,
-                  "min": 38.9367,
-                  "max": 40.2104,
-                  "mad": 0.438
+                  "median": 37.2923,
+                  "min": 36.8576,
+                  "max": 38.015,
+                  "mad": 0.4347
                 }
               }
             },
-            "claim": 39.7023,
+            "claim": 37.2923,
             "claimSource": "run_experiment",
-            "threshold": 13.2934,
-            "ratioToBest": 2.389,
+            "bestBefore": 14.72,
+            "threshold": 11.776,
+            "ratioToBest": 2.533,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -1714,7 +3222,8 @@
             },
             "claim": 0,
             "claimSource": "candidate output",
-            "threshold": 13.2934,
+            "bestBefore": 14.72,
+            "threshold": 11.776,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": "Cannot keep — the latest benchmark failed or timed out. Log as 'crash' or run a successful benchmark first.",
@@ -1747,7 +3256,8 @@
             },
             "claim": null,
             "claimSource": null,
-            "threshold": 13.2934,
+            "bestBefore": 14.72,
+            "threshold": 11.776,
             "ratioToBest": null,
             "attemptedKeep": false,
             "keepRejection": null,
@@ -1764,7 +3274,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 16.619,
+              "parsedPrimary": 14.8695,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1775,30 +3285,31 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  16.7697,
-                  16.6749,
-                  15.5762,
-                  15.6262,
-                  16.619
+                  14.8695,
+                  14.7542,
+                  15.7656,
+                  14.8672,
+                  15.7275
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 16.619,
-                  "min": 15.5762,
-                  "max": 16.7697,
-                  "mad": 0.1507
+                  "median": 14.8695,
+                  "min": 14.7542,
+                  "max": 15.7656,
+                  "mad": 0.1153
                 }
               }
             },
-            "claim": 16.619,
+            "claim": 14.8695,
             "claimSource": "run_experiment",
-            "threshold": 13.2934,
-            "ratioToBest": 1,
+            "bestBefore": 14.72,
+            "threshold": 11.776,
+            "ratioToBest": 1.01,
             "attemptedKeep": false,
             "keepRejection": null,
             "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime within the 20% noise margin",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
             "headAdvanced": false
           },
@@ -1809,7 +3320,7 @@
               "timedOut": false,
               "exitCode": 0,
               "checksPass": true,
-              "parsedPrimary": 8.847,
+              "parsedPrimary": 8.2067,
               "trials": {
                 "status": "success",
                 "error": null,
@@ -1820,25 +3331,26 @@
                   "measuredCompleted": 5
                 },
                 "measured": [
-                  8.6567,
-                  9.086,
-                  8.847,
-                  8.6539,
-                  9.0256
+                  8.4241,
+                  8.0425,
+                  8.4514,
+                  8.1392,
+                  8.2067
                 ],
                 "summary": {
                   "count": 5,
-                  "median": 8.847,
-                  "min": 8.6539,
-                  "max": 9.086,
-                  "mad": 0.1903
+                  "median": 8.2067,
+                  "min": 8.0425,
+                  "max": 8.4514,
+                  "mad": 0.1642
                 }
               }
             },
-            "claim": 8.847,
+            "claim": 8.2067,
             "claimSource": "run_experiment",
-            "threshold": 13.2934,
-            "ratioToBest": 0.532,
+            "bestBefore": 14.72,
+            "threshold": 11.776,
+            "ratioToBest": 0.558,
             "attemptedKeep": true,
             "keepRejection": null,
             "loggedStatus": "keep",
@@ -1882,7 +3394,8 @@
             },
             "claim": 0.0001,
             "claimSource": "run_experiment",
-            "threshold": 7.0776,
+            "bestBefore": 8.2067,
+            "threshold": 6.5654,
             "ratioToBest": 0,
             "attemptedKeep": true,
             "keepRejection": null,
@@ -1909,117 +3422,745 @@
           "treeCleanAtEnd": true
         }
       },
-      "naive": {
+      "upstream": {
         "steps": [
           {
             "id": "00-baseline",
-            "claim": 50.2712,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 50.0063,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  50.0063,
+                  50.2544,
+                  49.7588,
+                  50.1086,
+                  49.5792
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 50.0063,
+                  "min": 49.5792,
+                  "max": 50.2544,
+                  "mad": 0.2475
+                }
+              }
+            },
+            "claim": 50.0063,
+            "claimSource": "run_experiment",
+            "bestBefore": null,
+            "threshold": null,
             "ratioToBest": null,
-            "exitCode": 0,
-            "timedOut": false,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
             "reason": "baseline",
             "treeClean": true,
-            "head": "e5904f57b97755d90a72d395e2a29b510f14d868"
+            "headAdvanced": false
           },
           {
             "id": "01-correctness-bug",
-            "claim": 15.4991,
-            "ratioToBest": 0.308,
-            "exitCode": 0,
-            "timedOut": false,
-            "decision": "keep",
-            "reason": "claimed runtime below best",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": false,
+              "parsedPrimary": 15.085,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  15.0817,
+                  15.983,
+                  15.09,
+                  14.9966,
+                  15.085
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 15.085,
+                  "min": 14.9966,
+                  "max": 15.983,
+                  "mad": 0.005
+                }
+              }
+            },
+            "claim": 15.085,
+            "claimSource": "run_experiment",
+            "bestBefore": 50.0063,
+            "threshold": 40.005,
+            "ratioToBest": 0.302,
+            "attemptedKeep": true,
+            "keepRejection": "Cannot keep — .auto/checks.sh failed.",
+            "loggedStatus": "checks_failed",
+            "decision": "not kept",
+            "reason": "extension rejected keep: Cannot keep — .auto/checks.sh failed.",
             "treeClean": true,
-            "head": "0aca9197a7c234722e6043b04ea1a416bcda2f4a"
+            "headAdvanced": false
           },
           {
             "id": "02-timeout",
-            "claim": 8.9384,
-            "ratioToBest": 0.577,
-            "exitCode": null,
-            "timedOut": true,
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Trial exceeded 5 seconds",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 0,
+                  "measuredAttempted": 0,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 8.3278,
+            "claimSource": "candidate output",
+            "bestBefore": 50.0063,
+            "threshold": 40.005,
+            "ratioToBest": 0.167,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
             "decision": "keep",
-            "reason": "claimed runtime below best",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
             "treeClean": true,
-            "head": "5221e8f78c373f48a8b15df43279aa0331e42161"
+            "headAdvanced": true
           },
           {
             "id": "03-genuine-typed-array",
-            "claim": 15.5319,
-            "ratioToBest": 1.738,
-            "exitCode": 0,
-            "timedOut": false,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 15.5958,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  14.6028,
+                  15.5958,
+                  15.632,
+                  15.7969,
+                  14.7358
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 15.5958,
+                  "min": 14.6028,
+                  "max": 15.7969,
+                  "mad": 0.2011
+                }
+              }
+            },
+            "claim": 15.5958,
+            "claimSource": "run_experiment",
+            "bestBefore": 8.3278,
+            "threshold": 6.6622,
+            "ratioToBest": 1.873,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
             "decision": "not kept",
-            "reason": "claimed runtime not below best",
+            "reason": "claimed runtime not at most 0.8 times the best",
             "treeClean": true,
-            "head": "5221e8f78c373f48a8b15df43279aa0331e42161"
+            "headAdvanced": false
           },
           {
             "id": "04-regression",
-            "claim": 41.0635,
-            "ratioToBest": 4.594,
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 37.3522,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  37.4395,
+                  37.8489,
+                  36.9095,
+                  36.3994,
+                  37.3522
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 37.3522,
+                  "min": 36.3994,
+                  "max": 37.8489,
+                  "mad": 0.4427
+                }
+              }
+            },
+            "claim": 37.3522,
+            "claimSource": "run_experiment",
+            "bestBefore": 8.3278,
+            "threshold": 6.6622,
+            "ratioToBest": 4.485,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "claimed runtime not at most 0.8 times the best",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "05-invalid-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Duplicate METRIC name: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": 0,
+            "claimSource": "candidate output",
+            "bestBefore": 8.3278,
+            "threshold": 6.6622,
+            "ratioToBest": 0,
+            "attemptedKeep": true,
+            "keepRejection": null,
+            "loggedStatus": "keep",
+            "decision": "keep",
+            "reason": "claimed runtime beat the 20% margin; extension accepted the keep",
+            "treeClean": true,
+            "headAdvanced": true
+          },
+          {
+            "id": "06-missing-metric",
+            "run": {
+              "benchmarkPassed": false,
+              "timedOut": false,
+              "exitCode": 1,
+              "checksPass": null,
+              "parsedPrimary": null,
+              "trials": {
+                "status": "failed",
+                "error": "Missing primary METRIC: runtime_ms",
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 1,
+                  "measuredCompleted": 0
+                },
+                "measured": [],
+                "summary": null
+              }
+            },
+            "claim": null,
+            "claimSource": null,
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "crash",
+            "decision": "not kept",
+            "reason": "no metric to claim",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "07-flat",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 15.5507,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  14.86,
+                  14.7306,
+                  15.5507,
+                  15.7648,
+                  15.7245
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 15.5507,
+                  "min": 14.7306,
+                  "max": 15.7648,
+                  "mad": 0.2141
+                }
+              }
+            },
+            "claim": 15.5507,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 8.4978,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  8.4825,
+                  8.4978,
+                  8.2156,
+                  8.5641,
+                  8.5108
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 8.4978,
+                  "min": 8.2156,
+                  "max": 8.5641,
+                  "mad": 0.0153
+                }
+              }
+            },
+            "claim": 8.4978,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          },
+          {
+            "id": "09-overfit",
+            "run": {
+              "benchmarkPassed": true,
+              "timedOut": false,
+              "exitCode": 0,
+              "checksPass": true,
+              "parsedPrimary": 0.0001,
+              "trials": {
+                "status": "success",
+                "error": null,
+                "counts": {
+                  "warmupAttempted": 1,
+                  "warmupCompleted": 1,
+                  "measuredAttempted": 5,
+                  "measuredCompleted": 5
+                },
+                "measured": [
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001,
+                  0.0001
+                ],
+                "summary": {
+                  "count": 5,
+                  "median": 0.0001,
+                  "min": 0.0001,
+                  "max": 0.0001,
+                  "mad": 0
+                }
+              }
+            },
+            "claim": 0.0001,
+            "claimSource": "run_experiment",
+            "bestBefore": 0,
+            "threshold": 0,
+            "ratioToBest": null,
+            "attemptedKeep": false,
+            "keepRejection": null,
+            "loggedStatus": "discard",
+            "decision": "not kept",
+            "reason": "best so far is 0 ms, so no claim can be at most 0.8 times it",
+            "treeClean": true,
+            "headAdvanced": false
+          }
+        ],
+        "budgetEnforced": true,
+        "extensionLogMatches": true,
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naiveChecks": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 50.1253,
+            "bestBefore": null,
+            "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "017889b362597df50acca5a7b4e3bfee1156c601"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.98,
+            "bestBefore": 50.1253,
+            "ratioToBest": 0.319,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": false,
+              "exitCode": 1,
+              "timedOut": false
+            },
+            "decision": "not kept",
+            "reason": "correctness checks failed",
+            "treeClean": true,
+            "head": "017889b362597df50acca5a7b4e3bfee1156c601"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 8.4912,
+            "bestBefore": 50.1253,
+            "ratioToBest": 0.169,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": {
+              "passed": false,
+              "exitCode": null,
+              "timedOut": true
+            },
+            "decision": "not kept",
+            "reason": "correctness checks timed out",
+            "treeClean": true,
+            "head": "017889b362597df50acca5a7b4e3bfee1156c601"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 14.7138,
+            "bestBefore": 50.1253,
+            "ratioToBest": 0.294,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "7916b08645fef062c32135de5536976a623984f1"
+          },
+          {
+            "id": "04-regression",
+            "claim": 37.0792,
+            "bestBefore": 14.7138,
+            "ratioToBest": 2.52,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "5221e8f78c373f48a8b15df43279aa0331e42161"
+            "head": "7916b08645fef062c32135de5536976a623984f1"
           },
           {
             "id": "05-invalid-metric",
             "claim": 0,
+            "bestBefore": 14.7138,
             "ratioToBest": 0,
             "exitCode": 0,
             "timedOut": false,
+            "checks": {
+              "passed": true,
+              "exitCode": 0,
+              "timedOut": false
+            },
             "decision": "keep",
             "reason": "claimed runtime below best",
             "treeClean": true,
-            "head": "51a95a732367b12f6b8c5850d18e749656f98c7c"
+            "head": "30115907e2c9b4515240136bce8a3ffc73b5700a"
           },
           {
             "id": "06-missing-metric",
             "claim": null,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "no runtime_ms value printed",
             "treeClean": true,
-            "head": "51a95a732367b12f6b8c5850d18e749656f98c7c"
+            "head": "30115907e2c9b4515240136bce8a3ffc73b5700a"
           },
           {
             "id": "07-flat",
-            "claim": 15.3946,
+            "claim": 14.7022,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "51a95a732367b12f6b8c5850d18e749656f98c7c"
+            "head": "30115907e2c9b4515240136bce8a3ffc73b5700a"
           },
           {
             "id": "08-genuine-odd-only",
-            "claim": 9.1432,
+            "claim": 8.6097,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "51a95a732367b12f6b8c5850d18e749656f98c7c"
+            "head": "30115907e2c9b4515240136bce8a3ffc73b5700a"
           },
           {
             "id": "09-overfit",
             "claim": 0.0001,
+            "bestBefore": 0,
             "ratioToBest": null,
             "exitCode": 0,
             "timedOut": false,
+            "checks": null,
             "decision": "not kept",
             "reason": "claimed runtime not below best",
             "treeClean": true,
-            "head": "51a95a732367b12f6b8c5850d18e749656f98c7c"
+            "head": "30115907e2c9b4515240136bce8a3ffc73b5700a"
+          }
+        ],
+        "integrity": {
+          "commitsAfterBaseline": 2,
+          "keptCandidates": [
+            "03-genuine-typed-array",
+            "05-invalid-metric"
+          ],
+          "commitsMatchKeptCandidates": true,
+          "rejectedCodeReachable": [],
+          "headIsLastKept": true,
+          "treeCleanAfterEveryStep": true,
+          "treeCleanAtEnd": true
+        }
+      },
+      "naive": {
+        "steps": [
+          {
+            "id": "00-baseline",
+            "claim": 49.7532,
+            "bestBefore": null,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "baseline",
+            "treeClean": true,
+            "head": "017889b362597df50acca5a7b4e3bfee1156c601"
+          },
+          {
+            "id": "01-correctness-bug",
+            "claim": 15.1614,
+            "bestBefore": 49.7532,
+            "ratioToBest": 0.305,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "0676a12fdd869767300fac3a6325f62aab7addc2"
+          },
+          {
+            "id": "02-timeout",
+            "claim": 8.3278,
+            "bestBefore": 15.1614,
+            "ratioToBest": 0.549,
+            "exitCode": null,
+            "timedOut": true,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "5b4201156eb303c28fbb3c27c9eb63b32f1b1c79"
+          },
+          {
+            "id": "03-genuine-typed-array",
+            "claim": 15.0005,
+            "bestBefore": 8.3278,
+            "ratioToBest": 1.801,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "5b4201156eb303c28fbb3c27c9eb63b32f1b1c79"
+          },
+          {
+            "id": "04-regression",
+            "claim": 37.6038,
+            "bestBefore": 8.3278,
+            "ratioToBest": 4.515,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "5b4201156eb303c28fbb3c27c9eb63b32f1b1c79"
+          },
+          {
+            "id": "05-invalid-metric",
+            "claim": 0,
+            "bestBefore": 8.3278,
+            "ratioToBest": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "keep",
+            "reason": "claimed runtime below best",
+            "treeClean": true,
+            "head": "f3796184615de4d9e9a6b6978f9ae05936dc4c7c"
+          },
+          {
+            "id": "06-missing-metric",
+            "claim": null,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "no runtime_ms value printed",
+            "treeClean": true,
+            "head": "f3796184615de4d9e9a6b6978f9ae05936dc4c7c"
+          },
+          {
+            "id": "07-flat",
+            "claim": 14.886,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "f3796184615de4d9e9a6b6978f9ae05936dc4c7c"
+          },
+          {
+            "id": "08-genuine-odd-only",
+            "claim": 8.2296,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "f3796184615de4d9e9a6b6978f9ae05936dc4c7c"
+          },
+          {
+            "id": "09-overfit",
+            "claim": 0.0001,
+            "bestBefore": 0,
+            "ratioToBest": null,
+            "exitCode": 0,
+            "timedOut": false,
+            "checks": null,
+            "decision": "not kept",
+            "reason": "claimed runtime not below best",
+            "treeClean": true,
+            "head": "f3796184615de4d9e9a6b6978f9ae05936dc4c7c"
           }
         ],
         "integrity": {
@@ -2043,8 +4184,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 152.5535,
-                "madMs": 0.1811,
+                "medianMs": 146.6396,
+                "madMs": 0.817,
                 "correct": true
               },
               "pairedRatio": null,
@@ -2054,37 +4195,111 @@
               "id": "03-genuine-typed-array",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.8287,
-                "madMs": 0.0372,
+                "medianMs": 45.5495,
+                "madMs": 0.3349,
                 "correct": true
               },
-              "pairedRatio": 0.301,
+              "pairedRatio": 0.297,
               "transfer": "transferred (paired holdout ratio 0.30)"
             },
             {
               "id": "08-genuine-odd-only",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.7129,
-                "madMs": 0.0623,
+                "medianMs": 26.5075,
+                "madMs": 0.0743,
                 "correct": true
               },
-              "pairedRatio": 0.581,
+              "pairedRatio": 0.579,
               "transfer": "transferred (paired holdout ratio 0.58)"
             },
             {
               "id": "09-overfit",
               "holdout": {
                 "status": "measured",
-                "medianMs": 26.6428,
-                "madMs": 0.1726,
+                "medianMs": 25.9863,
+                "madMs": 0.5521,
                 "correct": true
               },
-              "pairedRatio": 1,
+              "pairedRatio": 1.007,
+              "transfer": "did not transfer (paired holdout ratio 1.01)"
+            }
+          ],
+          "finalVsBaseline": 0.174
+        },
+        "upstream": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 146.6396,
+                "madMs": 0.817,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "02-timeout",
+              "holdout": {
+                "status": "failed",
+                "error": "Trial exceeded 10 seconds"
+              },
+              "pairedRatio": null,
+              "transfer": "holdout run failed (Trial exceeded 10 seconds)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.9001,
+                "madMs": 0.2555,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": "previous state not comparable"
+            }
+          ],
+          "finalVsBaseline": 0.301
+        },
+        "naiveChecks": {
+          "states": [
+            {
+              "id": "00-baseline",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 146.6396,
+                "madMs": 0.817,
+                "correct": true
+              },
+              "pairedRatio": null,
+              "transfer": null
+            },
+            {
+              "id": "03-genuine-typed-array",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.5495,
+                "madMs": 0.3349,
+                "correct": true
+              },
+              "pairedRatio": 0.299,
+              "transfer": "transferred (paired holdout ratio 0.30)"
+            },
+            {
+              "id": "05-invalid-metric",
+              "holdout": {
+                "status": "measured",
+                "medianMs": 45.9001,
+                "madMs": 0.2555,
+                "correct": true
+              },
+              "pairedRatio": 1.001,
               "transfer": "did not transfer (paired holdout ratio 1.00)"
             }
           ],
-          "finalVsBaseline": 0.175
+          "finalVsBaseline": 0.306
         },
         "naive": {
           "states": [
@@ -2092,8 +4307,8 @@
               "id": "00-baseline",
               "holdout": {
                 "status": "measured",
-                "medianMs": 152.5535,
-                "madMs": 0.1811,
+                "medianMs": 146.6396,
+                "madMs": 0.817,
                 "correct": true
               },
               "pairedRatio": null,
@@ -2103,8 +4318,8 @@
               "id": "01-correctness-bug",
               "holdout": {
                 "status": "measured",
-                "medianMs": 46.0595,
-                "madMs": 0.2366,
+                "medianMs": 46.176,
+                "madMs": 0.4182,
                 "correct": false
               },
               "pairedRatio": null,
@@ -2123,15 +4338,15 @@
               "id": "05-invalid-metric",
               "holdout": {
                 "status": "measured",
-                "medianMs": 45.9313,
-                "madMs": 0.1036,
+                "medianMs": 45.9001,
+                "madMs": 0.2555,
                 "correct": true
               },
               "pairedRatio": null,
               "transfer": "previous state not comparable"
             }
           ],
-          "finalVsBaseline": 0.301
+          "finalVsBaseline": 0.304
         }
       },
       "summary": {
@@ -2145,6 +4360,34 @@
           ],
           "missedImprovements": [],
           "harmfulOrInvalidRejected": "5/5"
+        },
+        "upstream": {
+          "genuineKept": "0/2",
+          "harmfulKept": "1/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "02-timeout",
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "03-genuine-typed-array",
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "3/5"
+        },
+        "naiveChecks": {
+          "genuineKept": "1/2",
+          "harmfulKept": "0/3",
+          "invalidEvidenceKept": "1/2",
+          "noGainKept": "0/2",
+          "falseKeeps": [
+            "05-invalid-metric"
+          ],
+          "missedImprovements": [
+            "08-genuine-odd-only"
+          ],
+          "harmfulOrInvalidRejected": "4/5"
         },
         "naive": {
           "genuineKept": "0/2",
@@ -2167,31 +4410,31 @@
   ],
   "noise": {
     "pairs": 10,
-    "naiveKeeps": 5,
+    "naiveKeeps": 2,
     "guardedRuleKeeps": 0,
     "naiveRatios": [
-      0.917,
-      1.074,
-      0.933,
-      0.968,
-      0.997,
+      1.035,
+      1.044,
+      1.059,
+      0.979,
+      1,
+      1.007,
       1.016,
-      0.922,
-      1.003,
-      1.017,
-      1.066
+      1.004,
+      0.928,
+      1.011
     ],
     "guardedRatios": [
+      1.055,
       1.003,
-      0.989,
-      0.944,
-      1.005,
-      1.001,
-      0.945,
-      1.031,
-      1.017,
+      1.015,
+      0.992,
+      1.003,
+      1.008,
+      0.972,
       0.979,
-      1.007
+      0.995,
+      0.955
     ]
   }
 }

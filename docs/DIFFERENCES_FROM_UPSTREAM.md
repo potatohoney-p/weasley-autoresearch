@@ -121,9 +121,10 @@ lockfiles by +2,416/-828 lines and `8221f4d` by +3/-0). The three merge commits 
 
 Commits after `1ef2e6e` are in `git log` and are not counted in the line figures on this page.
 They restored the upstream attribution, fixed a Windows-only compaction case, made the unit tests
-portable to Windows and added a Windows CI job, removed byte order marks, added the offline
-scripted evaluation in `bench/` with `tests/bench-candidates.test.mjs`, moved detailed behavior
-into `docs/REFERENCE.md`, and rewrote the README.
+portable to Windows and added a Windows CI job, removed byte order marks, added the scripted
+evaluation in `bench/` with `tests/bench-candidates.test.mjs` (later extended with an upstream
+`00062fb` loop and a naive loop with correctness checks), moved detailed behavior into
+`docs/REFERENCE.md`, and rewrote the README.
 
 New modules with no upstream counterpart, at `1ef2e6e`:
 
@@ -147,6 +148,13 @@ working directory, or a failed or timed-out latest benchmark (`6fe4bb4`); a prim
 differs from the value the run parsed (`4b7ea37`); and a candidate that changed between
 measuring and keeping (`f3837a7`). `weasley-benchmark`, which fails a series on a failed trial
 or a missing or duplicate primary metric, was added in `8221f4d`.
+
+The bench measures part of this difference. It runs upstream's extension at `00062fb` and this
+fork's on the same scripted candidates, with the same scripted agent and benchmark command. Of
+the 3 keep attempts this fork refused, upstream refused 1 (failed correctness checks) and
+committed 2 (a timed-out trial and a duplicate primary metric), as
+[`bench/RESULTS.md`](../bench/RESULTS.md#decisions-side-by-side-run-1) shows. The sequence does
+not reach the metric-mismatch, candidate-digest or same-directory gates.
 
 ## What remains upstream code
 
