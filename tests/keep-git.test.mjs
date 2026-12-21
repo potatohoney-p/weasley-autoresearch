@@ -75,3 +75,25 @@ test("full SHA-256 object IDs are accepted without trusting commit output", asyn
   assert.equal(outcome.ok, true);
   assert.equal(outcome.commit, "b".repeat(64));
 });
+
+test("a commit that reports success without advancing HEAD is not a keep", async () => {
+  const h = commands((command) => command === "rev-parse" ? ok(head) : undefined);
+  const outcome = await commitKeptCandidate(h.exec, "/repo", "candidate");
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.phase, "read-after-head");
+  assert.equal(outcome.uncertain, true);
+  assert.equal(outcome.beforeHead, head);
+  assert.match(outcome.message, /HEAD did not advance/);
+  assert.deepEqual(h.calls, ["rev-parse", "add", "diff", "commit", "rev-parse"]);
+});
+
+test("an unreadable HEAD after a successful commit requires reconciliation", async () => {
+  for (const result of [{ ...ok(), code: 128 }, { ...ok(next), killed: true }, ok("not-a-sha")]) {
+    const h = commands((command, reads) => command === "rev-parse" && reads === 2 ? result : undefined);
+    const outcome = await commitKeptCandidate(h.exec, "/repo", "candidate");
+    assert.equal(outcome.ok, false);
+    assert.equal(outcome.phase, "read-after-head");
+    assert.equal(outcome.uncertain, true);
+    assert.equal(h.calls.filter((command) => command === "commit").length, 1);
+  }
+});
