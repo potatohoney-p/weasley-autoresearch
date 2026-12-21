@@ -267,7 +267,7 @@ function compactionSourceExists(filePath: string): boolean {
     fs.lstatSync(filePath);
     return true;
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    if (isAbsentSource(filePath, error)) return false;
     throw new CompactionSourceReadError(filePath, error);
   }
 }
@@ -282,9 +282,34 @@ function readFileOrEmpty(filePath: string): string {
       try {
         fs.lstatSync(filePath);
       } catch (statError) {
-        if ((statError as NodeJS.ErrnoException).code === "ENOENT") return "";
+        if (isAbsentSource(filePath, statError)) return "";
       }
     }
     throw new CompactionSourceReadError(filePath, error);
+  }
+}
+
+/**
+ * ENOENT means "absent" only when the nearest existing ancestor is a
+ * directory. POSIX reports ENOTDIR when a path component is a regular file,
+ * but Windows reports ENOENT for the same layout; without this check a broken
+ * source would silently become empty history (or select stale legacy files)
+ * on Windows only.
+ */
+function isAbsentSource(filePath: string, error: unknown): boolean {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") return false;
+  let current = path.resolve(filePath);
+  for (;;) {
+    const parent = path.dirname(current);
+    if (parent === current) return true;
+    current = parent;
+    try {
+      return fs.statSync(current).isDirectory();
+    } catch (statError) {
+      const code = (statError as NodeJS.ErrnoException).code;
+      // Keep walking past missing components (including dangling links,
+      // which POSIX also reports as ENOENT); any other failure fails closed.
+      if (code !== "ENOENT" && code !== "ENOTDIR") return false;
+    }
   }
 }

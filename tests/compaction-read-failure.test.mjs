@@ -97,6 +97,32 @@ test('non-directory source ancestors fail explicitly rather than becoming empty 
   assert.throws(() => buildAutoresearchCompactionSummary(paths), /compaction source/);
   assert.equal(fs.readFileSync(parent, 'utf8'), 'untouched');
 });
+// POSIX reports ENOTDIR for these layouts, but Windows reports ENOENT. Both
+// must fail closed instead of looking like an absent optional source.
+test('non-directory ancestor further up the source path fails explicitly', t => {
+  const cwd = fixture(t); const parent = path.join(cwd, 'not-a-directory'); fs.writeFileSync(parent, 'untouched');
+  const paths = autoresearchSummaryPathsFor(cwd); paths.jsonlPath = path.join(parent, 'missing', 'log.jsonl');
+  assert.throws(() => buildAutoresearchCompactionSummary(paths), /compaction source/);
+  assert.equal(fs.readFileSync(parent, 'utf8'), 'untouched');
+});
+test('current layout replaced by a regular file cannot fall back to legacy rules', t => {
+  const cwd = fixture(t); fs.rmSync(path.join(cwd, '.auto'), { recursive: true });
+  fs.writeFileSync(path.join(cwd, '.auto'), 'not a directory');
+  fs.writeFileSync(path.join(cwd, 'autoresearch.md'), 'stale legacy rules');
+  assert.throws(() => autoresearchSummaryPathsFor(cwd), /compaction source/);
+  assert.equal(fs.readFileSync(path.join(cwd, '.auto'), 'utf8'), 'not a directory');
+  assert.equal(fs.readFileSync(path.join(cwd, 'autoresearch.md'), 'utf8'), 'stale legacy rules');
+});
+test('missing directory ancestors remain absent optional sources', t => {
+  const cwd = fixture(t);
+  const paths = autoresearchSummaryPathsFor(cwd);
+  paths.jsonlPath = path.join(cwd, 'missing-directory', 'log.jsonl');
+  paths.ideasPath = path.join(cwd, 'missing-directory', 'nested', 'ideas.md');
+  const summary = buildAutoresearchCompactionSummary(paths);
+  assert.match(summary, /Runs so far: 0/);
+  assert.match(summary, /Preserve these rules/);
+  assert.doesNotMatch(summary, /Preserve this idea/);
+});
 test('cancellation clears pending compaction continuation instead of rescheduling it on agent_end', async t => {
   const cwd = fixture(t); const h = await harness(cwd);
   t.after(() => h.handlers.get('session_shutdown')({}, h.ctx));
