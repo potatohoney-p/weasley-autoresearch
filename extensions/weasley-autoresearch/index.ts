@@ -1,4 +1,4 @@
-﻿/**
+/**
  * autoresearch — Pi Extension
  *
  * Generic autonomous experiment loop infrastructure.
