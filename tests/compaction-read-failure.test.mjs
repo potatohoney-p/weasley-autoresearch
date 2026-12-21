@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
+import fsModule from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
 import test from 'node:test';
 import autoresearchExtension from '../extensions/weasley-autoresearch/index.ts';
 import { autoresearchSummaryPathsFor, buildAutoresearchCompactionSummary } from '../extensions/weasley-autoresearch/compaction.ts';
@@ -111,6 +113,39 @@ test('current layout replaced by a regular file cannot fall back to legacy rules
   fs.writeFileSync(path.join(cwd, 'autoresearch.md'), 'stale legacy rules');
   assert.throws(() => autoresearchSummaryPathsFor(cwd), /compaction source/);
   assert.equal(fs.readFileSync(path.join(cwd, '.auto'), 'utf8'), 'not a directory');
+  assert.equal(fs.readFileSync(path.join(cwd, 'autoresearch.md'), 'utf8'), 'stale legacy rules');
+});
+// The tests above only reach the Windows error shape on the Windows CI job.
+// Rewrite ENOTDIR to ENOENT, as Windows reports it, so every platform checks
+// that the ENOENT path still fails closed. Successful calls are unchanged.
+function simulateWindowsNotDirErrors(t) {
+  const originals = {};
+  for (const name of ['readFileSync', 'lstatSync', 'statSync']) {
+    const original = originals[name] = fsModule[name];
+    fsModule[name] = function (...args) {
+      try { return original.apply(this, args); } catch (error) {
+        if (error?.code === 'ENOTDIR') error.code = 'ENOENT';
+        throw error;
+      }
+    };
+  }
+  syncBuiltinESMExports();
+  t.after(() => { Object.assign(fsModule, originals); syncBuiltinESMExports(); });
+}
+test('simulated Windows ENOENT under a non-directory source ancestor fails explicitly', t => {
+  const cwd = fixture(t); const parent = path.join(cwd, 'not-a-directory'); fs.writeFileSync(parent, 'untouched');
+  const paths = autoresearchSummaryPathsFor(cwd); paths.jsonlPath = path.join(parent, 'missing', 'log.jsonl');
+  simulateWindowsNotDirErrors(t);
+  assert.throws(() => fs.lstatSync(paths.jsonlPath), { code: 'ENOENT' });
+  assert.throws(() => buildAutoresearchCompactionSummary(paths), /compaction source/);
+  assert.equal(fs.readFileSync(parent, 'utf8'), 'untouched');
+});
+test('simulated Windows ENOENT for a regular-file layout cannot select legacy rules', t => {
+  const cwd = fixture(t); fs.rmSync(path.join(cwd, '.auto'), { recursive: true });
+  fs.writeFileSync(path.join(cwd, '.auto'), 'not a directory');
+  fs.writeFileSync(path.join(cwd, 'autoresearch.md'), 'stale legacy rules');
+  simulateWindowsNotDirErrors(t);
+  assert.throws(() => autoresearchSummaryPathsFor(cwd), /compaction source/);
   assert.equal(fs.readFileSync(path.join(cwd, 'autoresearch.md'), 'utf8'), 'stale legacy rules');
 });
 test('missing directory ancestors remain absent optional sources', t => {
