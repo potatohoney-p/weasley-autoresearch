@@ -129,6 +129,9 @@ with `git add -A && git commit` and reverts with `git checkout -- . && git clean
   bench would then report differing runs.
 - The naive loop is one reasonable naive design (single run, first value, strict comparison). Its
   later decisions depend on candidate order.
+- There is no ablation. Neither upstream pi-autoresearch nor a naive loop with correctness checks
+  runs on the same sequence, so the bench does not separate the keep gate inherited from upstream
+  (failed correctness checks) from the gates this fork added.
 - The duplicate- and missing-metric rejections come from `bin/repeat-benchmark.mjs`. A
   `.auto/measure.sh` that runs the workload directly would not trigger them.
 - Benchmark overfitting is not caught by the extension; the holdout shows it after the fact.
