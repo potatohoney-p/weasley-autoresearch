@@ -1,7 +1,7 @@
 {
   "name": "weasley-autoresearch",
   "version": "1.6.3",
-  "description": "Guarded autonomous experiment loops for pi: measure changes, keep wins, and revert regressions. Modified fork of pi-autoresearch.",
+  "description": "Experiment loops for pi in which the agent can keep a change only when a fresh, passing benchmark backs it; every other change is reverted. Modified fork of pi-autoresearch.",
   "license": "Apache-2.0 AND MIT",
   "author": {
     "name": "potatohoney-p",
