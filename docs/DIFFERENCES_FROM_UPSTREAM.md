@@ -119,9 +119,13 @@ lockfiles by +2,416/-828 lines and `8221f4d` by +3/-0). The three merge commits 
 | `9bb9e37` | 2026-10-29 | test: retain benchmark result diagnostics in hook recovery | 1 | 1 | 1 |
 | **34 commits** | | | | **6,759** | **1,084** |
 
-Commits after `1ef2e6e` (attribution, Windows test portability, CI) are in `git log`.
+Commits after `1ef2e6e` are in `git log` and are not counted in the line figures on this page.
+They restored the upstream attribution, fixed a Windows-only compaction case, made the unit tests
+portable to Windows and added a Windows CI job, removed byte order marks, added the offline
+scripted evaluation in `bench/` with `tests/bench-candidates.test.mjs`, moved detailed behavior
+into `docs/REFERENCE.md`, and rewrote the README.
 
-New modules with no upstream counterpart:
+New modules with no upstream counterpart, at `1ef2e6e`:
 
 - `extensions/weasley-autoresearch/provenance.ts`: binds kept results to the candidate commit
   and run evidence.
@@ -133,12 +137,21 @@ New modules with no upstream counterpart:
   invocations.
 - `bin/repeat-benchmark.mjs` (`weasley-benchmark`): serial repeated trials, warmups, median and
   MAD statistics, optional per-trial JSON evidence.
-- 23 new `tests/*.test.mjs` files and `tests/fixtures/progress-observer.mjs`.
+- 23 new `tests/*.test.mjs` files and `tests/fixtures/progress-observer.mjs`. With
+  `tests/bench-candidates.test.mjs`, added later, there are 24 new test files.
 - `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `NOTICE` and the hero image.
+
+Keep gates in `log_experiment`: at the import base, upstream already refused a keep after
+`.auto/checks.sh` failed. This fork added the other refusals: no successful run in the current
+working directory, or a failed or timed-out latest benchmark (`6fe4bb4`); a primary metric that
+differs from the value the run parsed (`4b7ea37`); and a candidate that changed between
+measuring and keeping (`f3837a7`). `weasley-benchmark`, which fails a series on a failed trial
+or a missing or duplicate primary metric, was added in `8221f4d`.
 
 ## What remains upstream code
 
-Per-file results from the same run (fork lines matching upstream / fork lines):
+Per-file results from the same run at `1ef2e6e` (fork lines matching upstream / fork lines).
+Some of these files changed after `1ef2e6e`; the figures were not measured again.
 
 - `assets/template.html` (dashboard): 1,448 / 1,449. The same as upstream except for the
   rename and one trailing blank line added at import (the byte order mark added at import is
@@ -157,7 +170,8 @@ Per-file results from the same run (fork lines matching upstream / fork lines):
   `auto-resume-guards`, `compaction`, `jsonl-helpers`, `log-params-schema`, `paths` and
   `shortcuts`, which keep every upstream line except one in `jsonl-helpers`.
 - `CHANGELOG.md` entries 1.0.0 to 1.6.2 are upstream's release history, marked as such.
-- About 89 of the 528 README lines.
+- About 89 of the 528 README lines at `1ef2e6e`. The README was rewritten after that, in
+  `fcd9952`.
 
 These portions remain under the MIT License of pi-autoresearch (see
 [`NOTICE`](../NOTICE)). Changes and new files of this fork are licensed under the Apache License
